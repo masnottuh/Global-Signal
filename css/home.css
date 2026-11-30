@@ -225,6 +225,15 @@
     box-shadow: var(--shadow-glow);
 }
 
+.newsletter-card h2 {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-champagne);
+    margin: 0 auto var(--space-sm);
+}
+
 .newsletter-copy {
     font-family: var(--font-sans);
     font-size: 1.05rem;
