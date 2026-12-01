@@ -24,7 +24,7 @@
         .legal-content {
             max-width: 800px;
             margin: 0 auto;
-            padding: 120px var(--container-padding) var(--space-3xl);
+            padding: var(--space-lg) var(--space-lg) var(--space-3xl);
         }
         
         .legal-content h1 {
@@ -86,15 +86,16 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <a href="/" class="nav-logo" aria-label="Global Signal Home">
-                <img src="/assets/images/primary-logo-1.png" alt="Global Signal Logo" class="logo-img">
-                <span class="logo-text">Global Signal</span>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <a href="/" class="hero-logo">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
+                    <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal" class="hero-logo-img">
+                </picture>
             </a>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <main class="legal-content">
         <a href="/" class="back-link">
@@ -118,7 +119,7 @@
         <h3>Information You Provide</h3>
         <p>We may collect information that you voluntarily provide to us when you:</p>
         <ul>
-            <li>Join the waitlist by sending an email to <a href="mailto:info@globalsignal.org?subject=Waitlist">info@globalsignal.org</a> (your email address and any message you include)</li>
+            <li>Subscribe to the <a href="https://globalsignalorg.substack.com/subscribe">free newsletter</a>. Substack collects the email address you submit there. This website does not.</li>
             <li>Join our Discord community</li>
             <li>Communicate with us by email or other channels</li>
         </ul>

@@ -3,6 +3,50 @@
  * The hero, page background, grid, type, buttons, and cards come from css/styles.css.
  */
 
+/* Compact hero so the featured player sits above the fold on desktop. */
+.hero-section {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 0 var(--space-lg) 0.5rem;
+}
+
+.hero-content {
+    width: 100%;
+}
+
+.hero-header {
+    margin-bottom: 0.5rem;
+}
+
+.hero-tagline {
+    margin-bottom: 0.4rem;
+}
+
+.hero-description {
+    font-size: 1rem;
+    line-height: 1.45;
+    margin: 0 auto 0.65rem;
+}
+
+.hero-cta {
+    flex-wrap: nowrap;
+    margin-bottom: 0.65rem;
+}
+
+@media (max-width: 420px) {
+    .hero-cta {
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .hero-cta .btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 0.65rem 0.4rem;
+        font-size: 0.72rem;
+    }
+}
+
 .skip-link {
     position: absolute;
     left: 1rem;
@@ -244,11 +288,33 @@
     margin: 0 auto var(--space-lg);
 }
 
-.newsletter-card .btn {
-    min-height: 3rem;
+.newsletter-embed {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    margin: 0 auto var(--space-md);
 }
 
-.newsletter-card .btn:focus-visible {
+.newsletter-fallback {
+    margin: 0;
+}
+
+.newsletter-fallback a {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-neon-dim);
+    padding: 0.75rem 0.5rem;
+}
+
+.newsletter-fallback a:hover,
+.newsletter-fallback a:focus-visible {
+    color: var(--color-neon-green);
+}
+
+.newsletter-fallback a:focus-visible {
     outline: 2px solid var(--color-neon-green);
     outline-offset: 3px;
 }
@@ -261,13 +327,6 @@
 
     .newsletter-copy {
         font-size: 1rem;
-    }
-
-    .newsletter-card .btn {
-        width: 100%;
-        white-space: nowrap;
-        padding-left: var(--space-md);
-        padding-right: var(--space-md);
     }
 }
 

@@ -49,19 +49,23 @@
                 <canvas id="signalCanvas" aria-hidden="true"></canvas>
             </div>
 
-            <div class="hero-content">
-                <div class="hero-logo">
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
-                        <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal Logo" class="hero-logo-img">
-                    </picture>
-                </div>
+            <header class="site-header">
+                <nav aria-label="Main navigation">
+                    <a href="/" class="hero-logo">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
+                            <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal" class="hero-logo-img">
+                        </picture>
+                    </a>
+                </nav>
+            </header>
 
+            <div class="hero-content">
                 <div class="hero-header">
                     <p class="hero-tagline">All signal, no noise</p>
 
                     <p class="hero-description">
-                        Markets and the economy, explained with official data. New videos on YouTube, plain-English breakdowns on Substack.
+                        Markets and the economy, explained with official data.
                     </p>
                 </div>
 
@@ -91,7 +95,8 @@
                 <div class="newsletter-card">
                     <h2 id="newsletter-heading">Free newsletter</h2>
                     <p class="newsletter-copy">Plain-English breakdowns of our videos, built on official data.</p>
-                    <a class="btn btn-primary" href="https://globalsignalorg.substack.com/subscribe">Get the free newsletter</a>
+                    <iframe class="newsletter-embed" src="https://globalsignalorg.substack.com/embed" width="480" height="320" style="border:1px solid #EEE; background:white;" frameborder="0" scrolling="no" title="Subscribe to the Global Signal free newsletter"></iframe>
+                    <p class="newsletter-fallback"><a href="https://globalsignalorg.substack.com/subscribe">Get the free newsletter</a></p>
                 </div>
             </div>
         </section>
