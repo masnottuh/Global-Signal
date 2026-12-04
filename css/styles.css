@@ -590,6 +590,19 @@ h1, h2, h3, h4, h5, h6 {
     filter: drop-shadow(0 0 20px rgba(204, 255, 0, 0.2));
 }
 
+/* Shared page header. Homepage and subpages use the same logo markup. */
+.site-header {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 1rem var(--space-lg) 0;
+}
+
+.site-header .hero-logo {
+    width: 100%;
+    margin-bottom: 0;
+}
+
 /* Scroll Indicator */
 .scroll-indicator {
     position: absolute;
@@ -1646,6 +1659,30 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
 }
 
+.footer-newsletter {
+    max-width: 36rem;
+    margin: 0 auto var(--space-md);
+}
+
+.footer-newsletter a {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-neon-dim);
+    padding: 0.75rem 0.5rem;
+}
+
+.footer-newsletter a:hover {
+    color: var(--color-neon-green);
+}
+
+.footer-newsletter a:focus-visible {
+    outline: 2px solid var(--color-neon-green);
+    outline-offset: 3px;
+    color: var(--color-neon-green);
+}
+
 .copyright {
     font-family: var(--font-mono);
     font-size: 0.8rem;
@@ -1696,8 +1733,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .legal-content {
     max-width: 800px;
-    margin: 120px auto;
-    padding: 0 var(--space-xl);
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    overflow-x: auto;
 }
 
 .back-link {

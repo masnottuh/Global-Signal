@@ -20,7 +20,7 @@
         .legal-content {
             max-width: 800px;
             margin: 0 auto;
-            padding: 120px var(--container-padding) var(--space-3xl);
+            padding: var(--space-lg) var(--space-lg) var(--space-3xl);
         }
 
         .legal-content h1 {
@@ -114,14 +114,16 @@
     </style>
 </head>
 <body>
-    <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <a href="/" class="nav-logo" aria-label="Global Signal Home">
-                <img src="/assets/images/primary-logo-1.png" alt="Global Signal Logo" class="logo-img">
-                <span class="logo-text">Global Signal</span>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <a href="/" class="hero-logo">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
+                    <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal" class="hero-logo-img">
+                </picture>
             </a>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <main class="legal-content">
         <a href="/" class="back-link">
@@ -279,9 +281,19 @@
 
         <p>
             Questions about this method: <a href="mailto:info@globalsignal.org">info@globalsignal.org</a>.
-            To be notified when the monthly report is available, join the
-            <a href="mailto:info@globalsignal.org?subject=Waitlist">waitlist by email</a>.
+            <a href="https://globalsignalorg.substack.com/subscribe">Free newsletter</a>: plain-English breakdowns of our videos, built on official data.
         </p>
     </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="footer-newsletter">
+                    <a href="https://globalsignalorg.substack.com/subscribe">Free newsletter</a>
+                </p>
+                <p class="copyright">&copy; 2026 Global Signal</p>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
