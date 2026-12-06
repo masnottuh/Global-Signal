@@ -55,6 +55,7 @@ The coming-soon state is in the HTML, so the subscribe links work with JavaScrip
 | --- | --- |
 | `/` | Splash page |
 | `/links` | Link-in-bio page (newsletter, YouTube, X, and the site) |
+| `/newsletter` | Redirect to the Substack subscribe page, tagged as a YouTube visit. `/newsletter/` is the same redirect. |
 | `/methodology` | How the US Economic Health Index is built |
 | `/privacy.html` | Privacy policy |
 | `/terms.html` | Terms of service |
