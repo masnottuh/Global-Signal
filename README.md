@@ -54,6 +54,7 @@ The coming-soon state is in the HTML, so the subscribe links work with JavaScrip
 | Path | Page |
 | --- | --- |
 | `/` | Splash page |
+| `/links` | Link-in-bio page (newsletter, YouTube, X, and the site) |
 | `/methodology` | How the US Economic Health Index is built |
 | `/privacy.html` | Privacy policy |
 | `/terms.html` | Terms of service |

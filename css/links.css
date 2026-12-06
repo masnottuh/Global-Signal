@@ -1,0 +1,86 @@
+/**
+ * Layout for the /links bio page only.
+ * Colors, type, hero, buttons, logo, and the Dark Emerald / neon look
+ * come from css/styles.css.
+ */
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 5;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.links-page {
+    background: var(--color-dark-emerald);
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.links-hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: center;
+    padding: max(var(--space-2xl), env(safe-area-inset-top, 0px))
+        max(var(--space-lg), env(safe-area-inset-right, 0px))
+        max(var(--space-2xl), env(safe-area-inset-bottom, 0px))
+        max(var(--space-lg), env(safe-area-inset-left, 0px));
+}
+
+.links-hero .hero-content {
+    width: 100%;
+    max-width: 26rem;
+}
+
+.links-hero .hero-logo {
+    margin-bottom: var(--space-lg);
+}
+
+.links-hero .hero-tagline {
+    margin-bottom: var(--space-2xl);
+}
+
+.links-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    width: 100%;
+}
+
+.links-btn {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.95rem 1.25rem;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+}
+
+.links-btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+}
+
+.links-btn-featured {
+    min-height: 3.75rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-glow);
+}
+
+.links-btn:focus-visible {
+    outline: 2px solid var(--color-neon-green);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .links-hero .hero-tagline::before,
+    .links-hero .hero-tagline::after {
+        width: 1.5rem;
+    }
+}
