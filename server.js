@@ -368,7 +368,8 @@ app.use(helmet({
             styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
             fontSrc: ["'self'", "https://fonts.gstatic.com"],
             imgSrc: ["'self'", "data:", "https:"],
-            connectSrc: ["'self'"]
+            connectSrc: ["'self'"],
+            frameSrc: ["'self'", "https://globalsignalorg.substack.com", "https://www.youtube-nocookie.com"]
         }
     }
 }));

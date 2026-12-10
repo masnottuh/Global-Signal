@@ -24,7 +24,7 @@
         .legal-content {
             max-width: 800px;
             margin: 0 auto;
-            padding: 120px var(--container-padding) var(--space-3xl);
+            padding: var(--space-lg) var(--space-lg) var(--space-3xl);
         }
         
         .legal-content h1 {
@@ -99,15 +99,16 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar scrolled" role="navigation" aria-label="Main navigation">
-        <div class="nav-container">
-            <a href="/" class="nav-logo" aria-label="Global Signal Home">
-                <img src="/assets/images/primary-logo-1.png" alt="Global Signal Logo" class="logo-img">
-                <span class="logo-text">Global Signal</span>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <a href="/" class="hero-logo">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
+                    <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal" class="hero-logo-img">
+                </picture>
             </a>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <main class="legal-content">
         <a href="/" class="back-link">
@@ -147,7 +148,7 @@
         <ul>
             <li>A US Economic Health Index built from official public data published by the Bureau of Economic Analysis, the Bureau of Labor Statistics, and the Federal Reserve Board</li>
             <li>A plain-language monthly report that walks through the latest index reading, the official inputs, and the method</li>
-            <li>Information about joining a waitlist for that report</li>
+            <li>A <a href="https://globalsignalorg.substack.com/subscribe">free newsletter</a> with plain-English breakdowns of our videos, built on official data</li>
         </ul>
         <p>
             We are not selling TradingView indicators, an API, a real-time alternative-data feed, or a paid 
@@ -182,16 +183,13 @@
             <li>The index is updated after official monthly and quarterly releases, not in real time</li>
         </ul>
         
-        <h2>5. User Accounts and the Waitlist</h2>
+        <h2>5. User Accounts and the Free Newsletter</h2>
         <p>
-            There is no account signup or live checkout on this website today. If you join the waitlist, 
-            typically by emailing us:
+            There is no account signup or live checkout on this website today. The
+            <a href="https://globalsignalorg.substack.com/subscribe">free newsletter</a>
+            is hosted on Substack. Subscribing there does not create an account on this website
+            and does not obligate you to pay anything. We do not sell a paid tier on this site today.
         </p>
-        <ul>
-            <li>You should provide accurate contact information</li>
-            <li>We will use that information to tell you when the report is available and how to subscribe</li>
-            <li>Joining the waitlist creates no obligation to purchase anything</li>
-        </ul>
         
         <h2>6. Subscriptions</h2>
         <p>
@@ -304,6 +302,9 @@
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-bottom">
+                <p class="footer-newsletter">
+                    <a href="https://globalsignalorg.substack.com/subscribe">Free newsletter</a>
+                </p>
                 <p class="copyright">
                     &copy; 2026 Global Signal · globalsignal.org
                 </p>

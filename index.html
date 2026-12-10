@@ -10,7 +10,7 @@
     <meta name="msapplication-TileColor" content="#0a0f0e">
 
     <title>Global Signal | Official data, clearly explained</title>
-    <meta name="description" content="Markets and the economy, explained with official data. Watch Global Signal, then read the weekly breakdown on Substack.">
+    <meta name="description" content="Markets and the economy, explained with official data. Watch Global Signal, then read plain-English breakdowns on Substack.">
     <meta name="author" content="Global Signal">
     <meta name="robots" content="index, follow">
 
@@ -49,19 +49,23 @@
                 <canvas id="signalCanvas" aria-hidden="true"></canvas>
             </div>
 
-            <div class="hero-content">
-                <div class="hero-logo">
-                    <picture>
-                        <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
-                        <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal Logo" class="hero-logo-img">
-                    </picture>
-                </div>
+            <header class="site-header">
+                <nav aria-label="Main navigation">
+                    <a href="/" class="hero-logo">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="/assets/images/secondary-logo-mobile.png">
+                            <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal" class="hero-logo-img">
+                        </picture>
+                    </a>
+                </nav>
+            </header>
 
+            <div class="hero-content">
                 <div class="hero-header">
                     <p class="hero-tagline">All signal, no noise</p>
 
                     <p class="hero-description">
-                        Markets and the economy, explained with official data. New videos on YouTube, the weekly breakdown on Substack.
+                        Markets and the economy, explained with official data.
                     </p>
                 </div>
 
@@ -86,6 +90,13 @@
                 <div id="earlier" class="earlier" hidden>
                     <h2 id="earlier-heading" class="earlier-heading">Earlier videos</h2>
                     <ul id="earlier-list" class="earlier-list"></ul>
+                </div>
+
+                <div class="newsletter-card">
+                    <h2 id="newsletter-heading">Free newsletter</h2>
+                    <p class="newsletter-copy">Plain-English breakdowns of our videos, built on official data.</p>
+                    <iframe class="newsletter-embed" src="https://globalsignalorg.substack.com/embed" width="480" height="320" style="border:1px solid #EEE; background:white;" frameborder="0" scrolling="no" loading="lazy" title="Subscribe to the Global Signal free newsletter"></iframe>
+                    <p class="newsletter-fallback"><a href="https://globalsignalorg.substack.com/subscribe">Get the free newsletter</a></p>
                 </div>
             </div>
         </section>
@@ -133,6 +144,9 @@
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-bottom">
+                <p class="footer-newsletter">
+                    <a href="https://globalsignalorg.substack.com/subscribe">Free newsletter</a>
+                </p>
                 <p class="copyright">&copy; <span id="currentYear">2026</span> Global Signal</p>
                 <nav class="hero-cta" aria-label="Policies">
                     <a href="/methodology">Methodology</a>

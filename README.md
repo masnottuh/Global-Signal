@@ -1,6 +1,6 @@
 # Global Signal
 
-Public website for [Global Signal](https://www.globalsignal.org). The homepage is a video-first splash: the latest long-form video, up to three more under the player, and a path to the weekly [Substack](https://globalsignalorg.substack.com) and the [YouTube channel](https://www.youtube.com/@GlobalSignalOrg).
+Public website for [Global Signal](https://www.globalsignal.org). The homepage is a video-first splash: the latest long-form video, up to three more under the player, and a path to plain-English breakdowns on [Substack](https://globalsignalorg.substack.com) and the [YouTube channel](https://www.youtube.com/@GlobalSignalOrg).
 
 This repository is the static site served at [www.globalsignal.org](https://www.globalsignal.org) via GitHub Pages. There is no application backend here.
 
