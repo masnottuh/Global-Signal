@@ -30,6 +30,8 @@
         max(var(--space-lg), env(safe-area-inset-right, 0px))
         max(var(--space-2xl), env(safe-area-inset-bottom, 0px))
         max(var(--space-lg), env(safe-area-inset-left, 0px));
+    container-type: inline-size;
+    container-name: links-hero;
 }
 
 .links-hero .hero-content {
@@ -39,6 +41,60 @@
 
 .links-hero .hero-logo {
     margin-bottom: var(--space-lg);
+}
+
+/*
+ * Keep the wordmark's native proportions on /links.
+ * styles.css pins .hero-logo-img to height: 80px; width: auto, and
+ * img { max-width: 100% } then clamps that width to this page's 26rem
+ * column. The 2321×230 primary wordmark was drawn 416×80 (ratio 5.2).
+ * Let the logo grow up to the homepage hero size (80px tall) and let
+ * its height follow the image. Only the logo leaves the column — the
+ * buttons stay 26rem. 100cqw is the hero's content box, so the logo
+ * stays inside the page padding and does not create horizontal scroll.
+ */
+@media (min-width: 769px) {
+    .links-hero .hero-content {
+        min-width: 0;
+    }
+
+    .links-page .hero-logo {
+        --links-logo-width: min(calc(80px * 2321 / 230), 100cqw);
+        width: var(--links-logo-width);
+        margin-left: calc((100% - var(--links-logo-width)) / 2);
+        margin-right: calc((100% - var(--links-logo-width)) / 2);
+    }
+
+    .links-page .hero-logo picture {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .links-page .hero-logo-img {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+}
+
+/* Same pixels as the homepage hero once the wordmark fits at 80px. */
+@container links-hero (min-width: calc(80px * 2321 / 230)) {
+    .links-page .hero-logo-img {
+        width: auto;
+        height: 80px;
+        max-width: none;
+    }
+}
+
+/* Stacked mobile logo: only when the column is narrower than the
+   logo's 80px-tall width, so a normal phone render is unchanged. */
+@container links-hero (max-width: 193px) {
+    .links-page .hero-logo-img {
+        width: auto;
+        height: auto;
+        max-height: 80px;
+        max-width: 100%;
+    }
 }
 
 .links-hero .hero-tagline {
