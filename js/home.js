@@ -2,15 +2,16 @@
  * Homepage video list.
  * data/videos.json is newest first. See the README.
  * The newest video is the featured player. The next three sit in a row
- * under it. Choosing a card swaps that video into the player.
+ * under it, with titles and dates, each linking to YouTube.
  * The player is a thumbnail until a visitor presses play.
+ * An empty list leaves a link to the channel. No coming-soon copy.
  */
 (function () {
     'use strict';
 
     var ID_RE = /^[A-Za-z0-9_-]{11}$/;
     var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-    var YOUTUBE_SUBSCRIBE = 'https://www.youtube.com/@GlobalSignalOrg?sub_confirmation=1';
+    var YOUTUBE_CHANNEL = 'https://www.youtube.com/@GlobalSignalOrg';
 
     var featured = document.getElementById('featured');
     var earlier = document.getElementById('earlier');
@@ -28,7 +29,7 @@
             year.textContent = String(new Date().getFullYear());
         }
         loadVideos().then(function (videos) {
-            show(videos, 0, false);
+            show(videos);
         });
     }
 
@@ -44,7 +45,7 @@
                 return normalize(JSON.parse(text.replace(/^\uFEFF/, '')));
             })
             .catch(function (error) {
-                console.warn('Global Signal: could not read data/videos.json. Showing the coming-soon state.', error);
+                console.warn('Global Signal: could not read data/videos.json. Linking to the YouTube channel.', error);
                 return [];
             });
     }
@@ -115,43 +116,27 @@
         }).format(new Date(time));
     }
 
-    function show(videos, index, autoplay) {
+    function show(videos) {
         if (!videos.length) {
             earlier.hidden = true;
             earlierList.replaceChildren();
-            if (!featured.querySelector('.empty-card')) {
-                renderEmpty();
-            }
+            renderEmpty();
             return;
         }
 
-        var currentIndex = Math.max(0, Math.min(index, videos.length - 1));
-        var current = videos[currentIndex];
-        renderFeature(current, currentIndex === 0);
-        renderEarlier(videos, currentIndex);
-
-        if (autoplay) {
-            var frame = featured.querySelector('.video-frame');
-            if (frame) {
-                mountPlayer(frame, current);
-                featured.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
+        renderFeature(videos[0], true);
+        renderEarlier(videos.slice(1, 4));
     }
 
     function renderEmpty() {
         var card = el('div', 'video-card empty-card');
         var heading = el('h2', 'section-title');
         heading.id = 'feature-heading';
-        heading.textContent = 'First video coming soon';
-
-        var line = el('p');
         var link = document.createElement('a');
-        link.href = YOUTUBE_SUBSCRIBE;
+        link.href = YOUTUBE_CHANNEL;
         link.textContent = 'Watch on YouTube';
-        line.append(link);
-
-        card.append(heading, line);
+        heading.append(link);
+        card.append(heading);
         featured.replaceChildren(card);
     }
 
@@ -236,40 +221,34 @@
         });
     }
 
-    function renderEarlier(videos, currentIndex) {
-        // The player and the row share the newest four videos.
-        // The row is the other three, so the latest can be chosen again.
-        var rest = videos.slice(0, 4).filter(function (video, index) {
-            return index !== currentIndex;
-        });
-
-        if (rest.length === 0) {
+    function renderEarlier(rest) {
+        if (!rest.length) {
             earlier.hidden = true;
             earlierList.replaceChildren();
             delete earlierList.dataset.count;
             return;
         }
 
-        var items = rest.map(function (video) {
-            return earlierItem(video, videos);
-        });
+        var items = rest.map(earlierItem);
         earlierList.replaceChildren.apply(earlierList, items);
         earlierList.dataset.count = String(rest.length);
         earlier.hidden = false;
     }
 
-    function earlierItem(video, videos) {
+    function earlierItem(video) {
         var item = el('li');
-        var button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'more-card';
+        var link = document.createElement('a');
+        link.className = 'more-card';
+        link.href = 'https://www.youtube.com/watch?v=' + video.id;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
 
         var pretty = formatDate(video.date);
-        var label = 'Play ' + video.title + ' in the featured player';
+        var label = video.title;
         if (pretty) {
             label += ', ' + pretty;
         }
-        button.setAttribute('aria-label', label);
+        link.setAttribute('aria-label', label);
 
         var image = document.createElement('img');
         setThumb(image, video.id);
@@ -278,20 +257,19 @@
         var title = el('span', 'more-title');
         title.textContent = video.title;
 
-        button.append(image, title);
+        link.append(image, title);
         if (pretty) {
             var time = el('time');
             time.dateTime = video.date;
             time.textContent = pretty;
-            button.append(time);
+            link.append(time);
         }
 
-        button.addEventListener('click', function () {
-            var index = videos.indexOf(video);
-            show(videos, index, true);
-        });
+        var newTab = el('span', 'visually-hidden');
+        newTab.textContent = ' (opens in a new tab)';
+        link.append(newTab);
 
-        item.append(button);
+        item.append(link);
         return item;
     }
 
@@ -313,14 +291,6 @@
             }
         });
         image.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
-    }
-
-    function linkButton(href, label, className) {
-        var link = document.createElement('a');
-        link.className = className;
-        link.href = href;
-        link.textContent = label;
-        return link;
     }
 
     function el(tag, className) {

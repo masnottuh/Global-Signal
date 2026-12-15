@@ -31,7 +31,15 @@
 }
 
 .empty-card .section-title {
-    margin-bottom: var(--space-xl);
+    margin-bottom: 0;
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+.empty-card a {
+    color: var(--color-neon-green);
+    text-underline-offset: 0.18em;
 }
 
 .video-frame {
@@ -92,6 +100,9 @@
 
 .video-body .section-title {
     margin-bottom: var(--space-sm);
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    line-height: 1.3;
+    overflow-wrap: break-word;
 }
 
 .video-date,
@@ -103,9 +114,11 @@
     margin-bottom: var(--space-sm);
 }
 
-.video-desc {
+.video-desc,
+.feature-desc {
     color: var(--color-text-secondary);
     margin-bottom: var(--space-md);
+    overflow-wrap: break-word;
 }
 
 .earlier {
@@ -145,7 +158,7 @@
     display: grid;
     align-content: start;
     gap: var(--space-xs);
-    padding: var(--space-sm);
+    padding: var(--space-md);
     border: 1px solid var(--color-border);
     border-radius: 8px;
     background: var(--color-cipher-1);
@@ -164,8 +177,13 @@
 .more-title {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--color-champagne);
+    overflow-wrap: break-word;
+}
+
+a.more-card {
+    text-decoration: none;
 }
 
 .more-card time {
@@ -219,6 +237,125 @@
 
 [hidden] {
     display: none !important;
+}
+
+/* Headline under the logo. Sized so the exact line fits inside the hero on a 390px screen. */
+.hero-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-inline: 0.25rem;
+}
+
+.hero-header .hero-title {
+    font-size: clamp(1.65rem, 4.4vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-transform: none;
+    max-width: 100%;
+    margin: 0 auto 0.9rem;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.hero-header .hero-description {
+    max-width: 38rem;
+    padding-inline: 0.15rem;
+    overflow-wrap: break-word;
+}
+
+.newsletter-section {
+    padding: 0 0 var(--space-4xl);
+}
+
+.newsletter-card {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    background: var(--color-dark-emerald);
+    border: 1px solid var(--color-billiard);
+    border-radius: 12px;
+    padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.newsletter-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--color-champagne);
+    margin: 0 0 0.85rem;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+
+.newsletter-note {
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 40rem;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.newsletter-form {
+    margin-top: 1.5rem;
+}
+
+.newsletter-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.newsletter-fields input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 4px;
+    border: 1px solid rgba(234, 237, 176, 0.35);
+    background: var(--color-void);
+    color: var(--color-champagne);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.newsletter-fields input::placeholder {
+    color: rgba(234, 237, 176, 0.55);
+}
+
+.newsletter-fields input:focus-visible {
+    outline: 2px solid var(--color-neon-green);
+    outline-offset: 2px;
+}
+
+.newsletter-fields input:-webkit-autofill {
+    -webkit-text-fill-color: var(--color-champagne);
+    box-shadow: 0 0 0 1000px var(--color-void) inset;
+    caret-color: var(--color-champagne);
+}
+
+.newsletter-fields .btn {
+    min-height: 3.25rem;
+    width: 100%;
+}
+
+@media (min-width: 40rem) {
+    .newsletter-fields {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .newsletter-fields input {
+        flex: 1;
+    }
+
+    .newsletter-fields .btn {
+        width: auto;
+        padding-inline: 1.75rem;
+    }
 }
 
 @media (min-width: 48rem) {

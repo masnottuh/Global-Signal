@@ -1,6 +1,6 @@
 # Global Signal
 
-Public website for [Global Signal](https://www.globalsignal.org). The homepage is a video-first splash: the latest long-form video, up to three more under the player, and a path to the weekly [Substack](https://globalsignalorg.substack.com) and the [YouTube channel](https://www.youtube.com/@GlobalSignalOrg).
+Public website for [Global Signal](https://www.globalsignal.org). The homepage is a video-first splash: the latest long-form video, up to three more under the player (titles, dates, and links to YouTube), an inline signup for the free weekly [Substack](https://globalsignalorg.substack.com), and a path to the [YouTube channel](https://www.youtube.com/@GlobalSignalOrg).
 
 This repository is the static site served at [www.globalsignal.org](https://www.globalsignal.org) via GitHub Pages. There is no application backend here.
 
@@ -40,14 +40,16 @@ You can still edit the file by hand. The next sync rewrites titles and dates fro
 
 The file has to be a JSON array. JSON does not allow comments or a comma after the last item.
 
-- No videos: the page shows “First video coming soon.”
+- No videos, or the list cannot be read: the page links to `https://www.youtube.com/@GlobalSignalOrg`. It does not say that a video is coming soon.
 - One video: it is featured. The row under the player stays hidden.
 - Two or three: the latest is featured. The others are cards under the player, with no empty slots.
-- Four or more: the latest is featured. The next three are the row. Choosing a card swaps it into the player. The latest stays available in the row.
+- Four or more: the latest is featured. The next three are the row.
 
-On a wide screen the row is three columns. On a narrow screen the cards stack. Each card uses the 16:9 `maxresdefault` thumbnail and falls back to `hqdefault`. Nothing from YouTube loads until a visitor presses play. Playback then uses `youtube-nocookie.com`.
+Each card in the row shows the title and date and links to that video on YouTube. On a wide screen the row is three columns. On a narrow screen the cards stack. Each card uses the 16:9 `maxresdefault` thumbnail and falls back to `hqdefault`. Nothing from YouTube loads until a visitor presses play on the featured video. Playback then uses `youtube-nocookie.com`.
 
-The coming-soon state is in the HTML, so the subscribe links work with JavaScript off. Showing the list itself uses `js/home.js`.
+The channel link is in the HTML, so it works with JavaScript off. Showing the list itself uses `js/home.js`.
+
+The newsletter block is a form on the homepage. It posts the email to `https://globalsignalorg.substack.com/api/v1/free?nojs=true`, the same subscribe endpoint Substack’s embed uses, so it works on a static site without a backend.
 
 ## Pages
 
