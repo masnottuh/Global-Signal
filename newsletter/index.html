@@ -3,16 +3,36 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0f0e">
     <title>Newsletter | Global Signal</title>
-    <meta name="robots" content="noindex">
-    <!-- GitHub Pages cannot send an external 301. Keep this file identical to newsletter/index.html. -->
-    <meta http-equiv="refresh" content="0; url=https://globalsignalorg.substack.com/subscribe?utm_source=youtube&amp;utm_medium=video&amp;utm_campaign=newsletter_push">
-    <link rel="canonical" href="https://globalsignalorg.substack.com/subscribe?utm_source=youtube&amp;utm_medium=video&amp;utm_campaign=newsletter_push">
-    <script>
-        location.replace("https://globalsignalorg.substack.com/subscribe?utm_source=youtube&utm_medium=video&utm_campaign=newsletter_push");
-    </script>
+    <meta name="description" content="Subscribe to the free Global Signal newsletter on Substack.">
+    <meta name="author" content="Global Signal">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.globalsignal.org/newsletter">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Global Signal">
+    <meta property="og:title" content="Newsletter | Global Signal">
+    <meta property="og:description" content="Subscribe to the free Global Signal newsletter on Substack.">
+    <meta property="og:url" content="https://www.globalsignal.org/newsletter">
+    <meta property="og:image" content="https://www.globalsignal.org/assets/og-image.png">
+    <meta property="og:image:alt" content="Global Signal">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Newsletter | Global Signal">
+    <meta name="twitter:description" content="Subscribe to the free Global Signal newsletter on Substack.">
+    <meta name="twitter:image" content="https://www.globalsignal.org/assets/og-image.png">
+
+    <link rel="icon" type="image/png" href="/assets/images/watermark-1.png">
+    <link rel="apple-touch-icon" href="/assets/images/social-watermark.png">
+
+    <!-- GitHub Pages cannot send an external 301. Keep this file identical to newsletter/index.html. Incoming query parameters are forwarded by JavaScript. -->
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=https://globalsignalorg.substack.com/subscribe">
+    </noscript>
+    <script src="/js/newsletter-redirect.js"></script>
 </head>
 <body>
-    <p><a href="https://globalsignalorg.substack.com/subscribe?utm_source=youtube&amp;utm_medium=video&amp;utm_campaign=newsletter_push">Continue to the Global Signal newsletter</a></p>
+    <p><a id="newsletterFallback" href="https://globalsignalorg.substack.com/subscribe">Continue to the Global Signal newsletter</a></p>
 </body>
 </html>

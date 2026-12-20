@@ -25,11 +25,17 @@
 .links-hero {
     min-height: 100vh;
     min-height: 100dvh;
-    justify-content: center;
+    justify-content: flex-start;
     padding: max(var(--space-2xl), env(safe-area-inset-top, 0px))
         max(var(--space-lg), env(safe-area-inset-right, 0px))
         max(var(--space-2xl), env(safe-area-inset-bottom, 0px))
         max(var(--space-lg), env(safe-area-inset-left, 0px));
+}
+
+@media (min-height: 820px) {
+    .links-hero {
+        justify-content: center;
+    }
 }
 
 .links-hero .hero-content {

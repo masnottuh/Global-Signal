@@ -40,27 +40,31 @@ You can still edit the file by hand. The next sync rewrites titles and dates fro
 
 The file has to be a JSON array. JSON does not allow comments or a comma after the last item.
 
-- No videos: the page shows “First video coming soon.”
+- No videos, or JavaScript off: the page links to [youtube.com/@GlobalSignalOrg](https://www.youtube.com/@GlobalSignalOrg).
 - One video: it is featured. The row under the player stays hidden.
 - Two or three: the latest is featured. The others are cards under the player, with no empty slots.
 - Four or more: the latest is featured. The next three are the row. Choosing a card swaps it into the player. The latest stays available in the row.
 
 On a wide screen the row is three columns. On a narrow screen the cards stack. Each card uses the 16:9 `maxresdefault` thumbnail and falls back to `hqdefault`. Nothing from YouTube loads until a visitor presses play. Playback then uses `youtube-nocookie.com`.
 
-The coming-soon state is in the HTML, so the subscribe links work with JavaScript off. Showing the list itself uses `js/home.js`.
+The YouTube fallback is in the HTML, so the channel link works with JavaScript off. Showing the list itself uses `js/home.js`.
 
 ## Pages
 
 | Path | Page |
 | --- | --- |
 | `/` | Splash page |
-| `/links` | Link-in-bio page (newsletter, YouTube, X, and the site) |
-| `/newsletter` | Redirect to the Substack subscribe page, tagged as a YouTube visit. `/newsletter/` is the same redirect. |
-| `/methodology` | How the US Economic Health Index is built |
-| `/privacy.html` | Privacy policy |
-| `/terms.html` | Terms of service |
+| `/about` | Mission and channel links |
+| `/sponsors` | Sponsorship formats and inquiry |
+| `/contact` | Direct email and inquiry form |
+| `/media-kit` | One-page media kit, printable to PDF |
+| `/links` | Link-in-bio page |
+| `/newsletter` | Redirect to the Substack subscribe page. Incoming query parameters are forwarded. `/newsletter/` is the same redirect. |
+| `/methodology` | Official-data sourcing and research methodology |
+| `/privacy` | Privacy policy |
+| `/terms` | Terms of service |
 
-The index method stays on the methodology page. The homepage no longer leads with it.
+Sponsorship inquiries: [sponsors@globalsignal.org](mailto:sponsors@globalsignal.org). General, marketing, and press: [info@globalsignal.org](mailto:info@globalsignal.org).
 
 The custom domain is `www.globalsignal.org`. The `CNAME` file in this repository must stay `www.globalsignal.org`.
 
