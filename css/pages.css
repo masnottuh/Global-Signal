@@ -395,6 +395,11 @@
 }
 
 @media print {
+    @page {
+        size: letter;
+        margin: 0.45in;
+    }
+
     body::before,
     body::after,
     .site-header,
@@ -407,6 +412,54 @@
     body {
         background: #fff;
         color: #111;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .card-grid,
+    .contact-grid-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .metric-card,
+    .format-card,
+    .info-panel,
+    .contact-card,
+    .note-box {
+        padding: 0.55rem 0.65rem;
+        break-inside: avoid;
+    }
+
+    .page-hero,
+    .section-block {
+        margin-bottom: 0.7rem;
+    }
+
+    .page-hero h1 {
+        font-size: 1.7rem;
+        margin: 0.2rem 0;
+    }
+
+    .section-block h2 {
+        font-size: 1.05rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .page-hero p,
+    .section-block > p,
+    .metric-card span,
+    .format-card p,
+    .note-box p {
+        font-size: 0.82rem;
+        line-height: 1.35;
+    }
+
+    .metric-card strong {
+        font-size: 1.05rem;
     }
 
     .print-only {
@@ -449,11 +502,5 @@
     .note-box p,
     a {
         color: #222;
-    }
-
-    a[href^="mailto:"]::after,
-    a[href^="http"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.85em;
     }
 }

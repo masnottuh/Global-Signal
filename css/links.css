@@ -64,6 +64,7 @@
     padding: 0.95rem 1.25rem;
     font-size: 1rem;
     letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 .links-btn svg {
@@ -88,5 +89,11 @@
     .links-hero .hero-tagline::before,
     .links-hero .hero-tagline::after {
         width: 1.5rem;
+    }
+
+    .links-btn {
+        font-size: 0.9rem;
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
     }
 }
