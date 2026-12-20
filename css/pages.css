@@ -38,20 +38,21 @@
 .site-brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
+    flex-shrink: 0;
+    line-height: 0;
     color: var(--color-champagne);
 }
 
-.site-brand img {
-    height: 28px;
-    width: auto;
+.site-brand:focus-visible {
+    outline: 2px solid var(--color-neon-green);
+    outline-offset: 4px;
 }
 
-.site-brand span {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+.site-brand img {
+    display: block;
+    height: 34px;
+    width: auto;
+    max-width: min(100%, 21.5rem);
 }
 
 .site-nav {
@@ -386,11 +387,18 @@
 
 @media (max-width: 640px) {
     .site-header-inner {
-        align-items: flex-start;
+        align-items: center;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
     }
 
-    .site-brand span {
-        display: none;
+    .site-brand img {
+        height: 26px;
+        max-width: min(100%, 16.5rem);
+    }
+
+    .site-nav {
+        width: 100%;
     }
 }
 
