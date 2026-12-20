@@ -1,0 +1,506 @@
+/**
+ * Shared layout for inner Global Signal pages.
+ * Colors, type, buttons, and the Dark Emerald / neon look come from css/styles.css.
+ */
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 20;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    background: rgba(10, 15, 14, 0.92);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(12px);
+}
+
+.site-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.85rem var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--color-champagne);
+}
+
+.site-brand img {
+    height: 28px;
+    width: auto;
+}
+
+.site-brand span {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: center;
+}
+
+.site-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    color: var(--color-neon-green);
+}
+
+.page-main {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-3xl) 0 var(--space-4xl);
+}
+
+.page-hero {
+    max-width: 760px;
+    margin: 0 auto var(--space-3xl);
+    text-align: center;
+}
+
+.page-hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin: 0.4rem 0 var(--space-md);
+}
+
+.page-hero p {
+    color: var(--color-text-secondary);
+    font-size: 1.08rem;
+    line-height: 1.8;
+}
+
+.page-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-neon-dim);
+}
+
+.section-block {
+    margin: 0 auto var(--space-3xl);
+    max-width: 960px;
+}
+
+.section-block h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: var(--space-md);
+}
+
+.section-block > p,
+.prose p,
+.prose li {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+.prose ul,
+.prose ol {
+    padding-left: 1.25rem;
+    margin: 0 0 var(--space-md);
+}
+
+.metric-grid,
+.card-grid,
+.contact-grid-page {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.metric-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card-grid,
+.contact-grid-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metric-card,
+.info-panel,
+.format-card,
+.contact-card {
+    background: var(--color-cipher-1);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: var(--space-xl);
+}
+
+.metric-card strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    color: var(--color-neon-green);
+    margin-bottom: 0.35rem;
+}
+
+.metric-card span,
+.format-card p,
+.contact-card p,
+.info-panel p {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+.format-card h3,
+.contact-card h3,
+.info-panel h3 {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-sm);
+}
+
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.email-cta {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.email-cta small {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.inquiry-form {
+    background: var(--color-cipher-1);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: var(--space-2xl);
+}
+
+.inquiry-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+}
+
+.inquiry-form label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+    width: 100%;
+    background: var(--color-void);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.8rem 0.9rem;
+    color: var(--color-text-primary);
+    font: inherit;
+}
+
+.inquiry-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.inquiry-form .form-group {
+    margin-bottom: var(--space-md);
+}
+
+.form-help,
+.form-status {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    margin-top: var(--space-md);
+}
+
+.form-status[data-state="error"] {
+    color: var(--color-copper);
+}
+
+.form-status[data-state="success"] {
+    color: var(--color-neon-green);
+}
+
+.note-box {
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-neon-green);
+    background: var(--color-cipher-1);
+    padding: var(--space-lg);
+    margin: var(--space-xl) 0;
+}
+
+.note-box p {
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+.site-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem 1.1rem;
+    margin: 0.6rem 0 0.8rem;
+}
+
+.site-footer-nav a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.legal-shell {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-lg) var(--space-4xl);
+    position: relative;
+    z-index: 1;
+}
+
+.legal-shell h1 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    margin-bottom: var(--space-md);
+}
+
+.legal-shell h2 {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--color-neon-dim);
+    margin: var(--space-2xl) 0 var(--space-md);
+}
+
+.legal-shell h3 {
+    font-size: 1.05rem;
+    margin: var(--space-xl) 0 var(--space-sm);
+}
+
+.legal-shell p,
+.legal-shell li {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+.legal-shell ul,
+.legal-shell ol {
+    padding-left: 1.25rem;
+    margin-bottom: var(--space-md);
+}
+
+.legal-shell li {
+    margin-bottom: 0.45rem;
+}
+
+.legal-shell a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.legal-shell table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-md) 0 var(--space-xl);
+    font-size: 0.92rem;
+}
+
+.legal-shell th,
+.legal-shell td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.6em 0.7em 0.6em 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+.legal-shell th {
+    color: var(--color-text-primary);
+}
+
+.legal-meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.media-kit-sheet {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.print-only {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .metric-grid,
+    .card-grid,
+    .contact-grid-page,
+    .inquiry-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header-inner {
+        align-items: flex-start;
+    }
+
+    .site-brand span {
+        display: none;
+    }
+}
+
+@media print {
+    @page {
+        size: letter;
+        margin: 0.45in;
+    }
+
+    body::before,
+    body::after,
+    .site-header,
+    .skip-link,
+    .no-print,
+    .footer {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #111;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .card-grid,
+    .contact-grid-page {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .metric-card,
+    .format-card,
+    .info-panel,
+    .contact-card,
+    .note-box {
+        padding: 0.55rem 0.65rem;
+        break-inside: avoid;
+    }
+
+    .page-hero,
+    .section-block {
+        margin-bottom: 0.7rem;
+    }
+
+    .page-hero h1 {
+        font-size: 1.7rem;
+        margin: 0.2rem 0;
+    }
+
+    .section-block h2 {
+        font-size: 1.05rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .page-hero p,
+    .section-block > p,
+    .metric-card span,
+    .format-card p,
+    .note-box p {
+        font-size: 0.82rem;
+        line-height: 1.35;
+    }
+
+    .metric-card strong {
+        font-size: 1.05rem;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    .page-main,
+    .media-kit-sheet,
+    .legal-shell {
+        padding: 0;
+        max-width: none;
+    }
+
+    .page-hero,
+    .section-block,
+    .metric-card,
+    .format-card,
+    .info-panel,
+    .note-box,
+    .contact-card {
+        color: #111;
+        background: #fff;
+        border-color: #ccc;
+        box-shadow: none;
+    }
+
+    .page-hero h1,
+    .section-block h2,
+    .format-card h3,
+    .metric-card strong,
+    h1, h2, h3 {
+        color: #111;
+    }
+
+    .page-hero p,
+    .section-block > p,
+    .metric-card span,
+    .format-card p,
+    .info-panel p,
+    .note-box p,
+    a {
+        color: #222;
+    }
+}

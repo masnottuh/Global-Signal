@@ -217,6 +217,15 @@
     padding-top: 0;
 }
 
+#featured,
+#home {
+    scroll-margin-top: 5.5rem;
+}
+
+.hero-section {
+    padding-top: 6.5rem;
+}
+
 [hidden] {
     display: none !important;
 }

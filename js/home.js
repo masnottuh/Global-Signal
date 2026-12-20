@@ -10,7 +10,7 @@
 
     var ID_RE = /^[A-Za-z0-9_-]{11}$/;
     var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-    var YOUTUBE_SUBSCRIBE = 'https://www.youtube.com/@GlobalSignalOrg?sub_confirmation=1';
+    var YOUTUBE_CHANNEL = 'https://www.youtube.com/@GlobalSignalOrg';
 
     var featured = document.getElementById('featured');
     var earlier = document.getElementById('earlier');
@@ -44,7 +44,7 @@
                 return normalize(JSON.parse(text.replace(/^\uFEFF/, '')));
             })
             .catch(function (error) {
-                console.warn('Global Signal: could not read data/videos.json. Showing the coming-soon state.', error);
+                console.warn('Global Signal: could not read data/videos.json. Showing the YouTube channel link.', error);
                 return [];
             });
     }
@@ -143,12 +143,12 @@
         var card = el('div', 'video-card empty-card');
         var heading = el('h2', 'section-title');
         heading.id = 'feature-heading';
-        heading.textContent = 'First video coming soon';
+        heading.textContent = 'Watch the latest videos on YouTube';
 
         var line = el('p');
         var link = document.createElement('a');
-        link.href = YOUTUBE_SUBSCRIBE;
-        link.textContent = 'Watch on YouTube';
+        link.href = YOUTUBE_CHANNEL;
+        link.textContent = 'Open @GlobalSignalOrg on YouTube';
         line.append(link);
 
         card.append(heading, line);

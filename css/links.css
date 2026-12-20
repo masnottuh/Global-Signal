@@ -25,11 +25,17 @@
 .links-hero {
     min-height: 100vh;
     min-height: 100dvh;
-    justify-content: center;
+    justify-content: flex-start;
     padding: max(var(--space-2xl), env(safe-area-inset-top, 0px))
         max(var(--space-lg), env(safe-area-inset-right, 0px))
         max(var(--space-2xl), env(safe-area-inset-bottom, 0px))
         max(var(--space-lg), env(safe-area-inset-left, 0px));
+}
+
+@media (min-height: 820px) {
+    .links-hero {
+        justify-content: center;
+    }
 }
 
 .links-hero .hero-content {
@@ -58,6 +64,7 @@
     padding: 0.95rem 1.25rem;
     font-size: 1rem;
     letter-spacing: 0.04em;
+    white-space: nowrap;
 }
 
 .links-btn svg {
@@ -82,5 +89,11 @@
     .links-hero .hero-tagline::before,
     .links-hero .hero-tagline::after {
         width: 1.5rem;
+    }
+
+    .links-btn {
+        font-size: 0.9rem;
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
     }
 }
