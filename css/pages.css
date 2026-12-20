@@ -53,6 +53,7 @@
     height: 34px;
     width: auto;
     max-width: min(100%, 21.5rem);
+    object-fit: contain;
 }
 
 .site-nav {
@@ -171,6 +172,17 @@
 .info-panel p {
     color: var(--color-text-secondary);
     font-size: 0.95rem;
+}
+
+.contact-card,
+.info-panel,
+.metric-card,
+.format-card {
+    min-width: 0;
+}
+
+.contact-card .btn {
+    max-width: 100%;
 }
 
 .format-card h3,
@@ -385,11 +397,12 @@
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
     .site-header-inner {
-        align-items: center;
+        align-items: flex-start;
         padding-top: 0.75rem;
         padding-bottom: 0.75rem;
+        gap: 0.55rem;
     }
 
     .site-brand img {
@@ -399,6 +412,37 @@
 
     .site-nav {
         width: 100%;
+        justify-content: space-between;
+        gap: 0.35rem 0.45rem;
+    }
+
+    .site-nav a {
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+    }
+}
+
+@media (max-width: 400px) {
+    .contact-card {
+        padding: 1.15rem;
+    }
+
+    .contact-card .btn {
+        font-size: 0.75rem;
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-header-inner {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .site-nav a {
+        font-size: 0.62rem;
+        letter-spacing: 0.03em;
     }
 }
 

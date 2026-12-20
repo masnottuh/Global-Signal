@@ -40,7 +40,18 @@
 
 .links-hero .hero-content {
     width: 100%;
-    max-width: 26rem;
+    max-width: 36rem;
+}
+
+.links-hero .hero-logo-img {
+    max-width: min(100%, 36rem);
+    max-height: 72px;
+}
+
+@media (max-width: 768px) {
+    .links-hero .hero-logo-img {
+        max-height: 80px;
+    }
 }
 
 .links-hero .hero-logo {
@@ -56,6 +67,8 @@
     flex-direction: column;
     gap: var(--space-md);
     width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
 }
 
 .links-btn {

@@ -337,15 +337,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-logo-img {
-    height: 80px;
+    display: block;
     width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 80px;
+    object-fit: contain;
     filter: drop-shadow(0 0 30px rgba(204, 255, 0, 0.3));
-}
-
-@media (max-width: 768px) {
-    .hero-logo-img {
-        height: 60px;
-    }
 }
 
 /* ==================== BUTTONS ==================== */
@@ -506,6 +504,21 @@ h1, h2, h3, h4, h5, h6 {
     background: linear-gradient(90deg, var(--color-neon-dim), transparent);
 }
 
+@media (max-width: 480px) {
+    .hero-tagline {
+        letter-spacing: 0.16em;
+        gap: 0.65rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+
+    .hero-tagline::before,
+    .hero-tagline::after {
+        width: 1.5rem;
+        flex-shrink: 0;
+    }
+}
+
 .hero-title {
     font-family: var(--font-serif);
     font-size: clamp(2.5rem, 6vw, 4.5rem);
@@ -585,8 +598,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-logo-img {
-    height: 80px;
+    display: block;
     width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 80px;
+    object-fit: contain;
     filter: drop-shadow(0 0 20px rgba(204, 255, 0, 0.2));
 }
 
