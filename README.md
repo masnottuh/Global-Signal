@@ -54,6 +54,7 @@ The YouTube fallback is in the HTML, so the channel link works with JavaScript o
 | Path | Page |
 | --- | --- |
 | `/` | Splash page |
+| `/signals/` | Global Signal Index: ten daily and monthly signals |
 | `/about` | Mission and channel links |
 | `/sponsors` | Sponsorship formats and inquiry |
 | `/contact` | Direct email and inquiry form |
@@ -65,6 +66,12 @@ The YouTube fallback is in the HTML, so the channel link works with JavaScript o
 | `/terms` | Terms of service |
 
 Sponsorship inquiries: [sponsors@globalsignal.org](mailto:sponsors@globalsignal.org). General, marketing, and press: [info@globalsignal.org](mailto:info@globalsignal.org).
+
+## Signals
+
+[`/signals/`](https://www.globalsignal.org/signals/) is a static page built from official and public market data. The homepage shows the three headline signals from that page, with a See more link to `/signals/`. [`signals/refresh_daily.py`](signals/refresh_daily.py) re-downloads every source, recomputes all ten signals, and rebuilds both `signals/index.html` and the homepage signal block. A failed download keeps the previous cached copy.
+
+[`.github/workflows/refresh-signals.yml`](.github/workflows/refresh-signals.yml) runs that pipeline every day at 22:00 UTC (2:00 PM Pacific in winter, 3:00 PM Pacific in summer) and can be started by hand with `workflow_dispatch`. The job commits the rebuilt page and the cached data it needs for the next run only when something changed. If the refresh fails, or more than eight sources fail, the previous published page stays in place and the job fails. `BEA_API_KEY` is optional: without it the workflow keeps the cached BEA GDP file.
 
 The custom domain is `www.globalsignal.org`. The `CNAME` file in this repository must stay `www.globalsignal.org`.
 
