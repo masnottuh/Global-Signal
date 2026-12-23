@@ -14,6 +14,9 @@ node_modules/
 # Logs
 logs/
 *.log
+# Keep the signals refresh log so the daily job can compare against the previous run.
+!signals/logs/
+!signals/logs/**
 npm-debug.log*
 
 # OS files

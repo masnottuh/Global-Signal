@@ -1,0 +1,657 @@
+{
+  "retrieved_at": "2026-12-23T21:07:01.159577+00:00",
+  "files": {
+    "fred_UNRATE.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 14241,
+      "sha256": "2e01edb288c3e74a52da35706133d763ec6b488b56d5edb51a0ef57fa01e7754",
+      "cached_mtime": "2026-12-23T21:07:02.228927+00:00"
+    },
+    "fred_PAYEMS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PAYEMS",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 18441,
+      "sha256": "29bdd624081ff5b8fbe062c0ef67afc6107c523b4d42407e6f10f089d2b12ad1",
+      "cached_mtime": "2026-12-23T21:07:04.312927+00:00"
+    },
+    "fred_CPIAUCSL.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 17801,
+      "sha256": "4e5106a77e46ea483177288858343ee0d4d121dad1db846e6176d6ea50659080",
+      "cached_mtime": "2026-12-23T21:07:06.400927+00:00"
+    },
+    "fred_CPILFESL.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPILFESL",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 15641,
+      "sha256": "abff017b57d7cae6951060865e5ea43a15ce17375b9a3573f1c89b8c5ccd925c",
+      "cached_mtime": "2026-12-23T21:07:09.500927+00:00"
+    },
+    "fred_PCEPILFE.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEPILFE",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 14809,
+      "sha256": "e8b5ba0481501457dc1d8a71d7f0781acf1bba38f8ace473bdf7955bf1ca733d",
+      "cached_mtime": "2026-12-23T21:07:11.816927+00:00"
+    },
+    "fred_INDPRO.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 24462,
+      "sha256": "18803ae0a322197e7b0f5a4514f665a2779170a7a3ecbb67182d286d0bfbeadc",
+      "cached_mtime": "2026-12-23T21:07:12.896927+00:00"
+    },
+    "fred_FEDFUNDS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 13991,
+      "sha256": "7e5e2231b51b81124cf04ec3b8bb9c0fa789fa61a18d0de72560683ab8c02849",
+      "cached_mtime": "2026-12-23T21:07:15.980927+00:00"
+    },
+    "fred_GDPC1.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 6548,
+      "sha256": "f7b5194e63855ae6fa2b9aa7283ada764d3f1437884ab89dbafca4e13f1e0f79",
+      "cached_mtime": "2026-12-23T21:07:18.096927+00:00"
+    },
+    "fred_T10Y3M.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 187017,
+      "sha256": "84a95551b45ed3337162c3be0c50edd5cce708d438ea56f3e747b33d4f6ff13c",
+      "cached_mtime": "2026-12-23T21:07:19.196927+00:00"
+    },
+    "fred_T10Y2Y.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 210909,
+      "sha256": "279f1bc44ae0497c42672db756626054d393338b23c0fff6134ec6058d2245aa",
+      "cached_mtime": "2026-12-23T21:07:20.312927+00:00"
+    },
+    "fred_ICSA.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 56346,
+      "sha256": "453332d7b4e46a455b7f5144d39b1e033eb47425f144e4414ea158a3efdecf5a",
+      "cached_mtime": "2026-12-23T21:07:21.424927+00:00"
+    },
+    "fred_CCSA.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CCSA",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 59458,
+      "sha256": "3dbd24854ed3d988a6f492a0681b0ebd023b2af7a768aaafb7a1a567ac3dec65",
+      "cached_mtime": "2026-12-23T21:07:22.572927+00:00"
+    },
+    "fred_NFCI.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 51730,
+      "sha256": "5984b72a9bb4998be3ce5184c9d2ecd239008e524fd0378cfb8d79e09e862b7a",
+      "cached_mtime": "2026-12-23T21:07:25.668927+00:00"
+    },
+    "fred_STLFSI4.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=STLFSI4",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 32116,
+      "sha256": "f541ec53a6bcd5e896a46c4da8fdcc16712ce0ed66a6af51f058867ebf70e606",
+      "cached_mtime": "2026-12-23T21:07:26.776927+00:00"
+    },
+    "fred_BAMLH0A0HYM2.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 12674,
+      "sha256": "acc5ff24ae3a9bb0dd27c9dee30e6ca45f5cc81fd50c5170aa542e5cbcb28f1e",
+      "cached_mtime": "2026-12-23T21:07:29.848927+00:00"
+    },
+    "fred_BAMLC0A0CM.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 12668,
+      "sha256": "0e0abeb84c9bea046c45b68bb6e76fe857a392a62e92beeb4d1f7a331a134686",
+      "cached_mtime": "2026-12-23T21:07:32.948927+00:00"
+    },
+    "fred_VIXCLS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 162428,
+      "sha256": "fc910a8e6b73f330cf85506159d46cfe489ec261c3301ca78d6120699d0bca36",
+      "cached_mtime": "2026-12-23T21:07:34.080927+00:00"
+    },
+    "fred_DTWEXBGS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 105613,
+      "sha256": "7a5aa441f86f1a35ccc8b8a653655fdf7e0de1880ddcd63da9501012a1e42d86",
+      "cached_mtime": "2026-12-23T21:07:35.204927+00:00"
+    },
+    "fred_SP500.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 48903,
+      "sha256": "579a713599f30669a0a0cad5c141784006c3daad806de83c43d0b92cf612cd74",
+      "cached_mtime": "2026-12-23T21:07:38.324927+00:00"
+    },
+    "fred_DGS10.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 269819,
+      "sha256": "17af22cfb0988dabd0ea4f595db6c7f1e1ad395d482c011af3b35ffe99f70004",
+      "cached_mtime": "2026-12-23T21:07:41.432927+00:00"
+    },
+    "fred_DFII10.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 99999,
+      "sha256": "cee8ba9406c617d467101e9269f2ac58e1938c8a9bc226c015dfc8a985bc592b",
+      "cached_mtime": "2026-12-23T21:07:43.524927+00:00"
+    },
+    "fred_T10YIE.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10YIE",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 99060,
+      "sha256": "64a2d2636756a05dd3edf82aac739717901aa82cd168b598127a9b4596995a2b",
+      "cached_mtime": "2026-12-23T21:07:44.632927+00:00"
+    },
+    "fred_WALCL.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WALCL",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 23529,
+      "sha256": "91c5ab64b2f4c1db95678d8d87ddfd2955f75bb069fe315a7939d1df42ed2cf4",
+      "cached_mtime": "2026-12-23T21:07:45.724927+00:00"
+    },
+    "fred_M2SL.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 14664,
+      "sha256": "ae3e15b5901437f541a9403c226932d835c1feaa30c675141ea559e8bb0552b9",
+      "cached_mtime": "2026-12-23T21:07:46.824927+00:00"
+    },
+    "fred_BAMLHE00EHYIOAS.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLHE00EHYIOAS",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 12677,
+      "sha256": "4e332c2fa4c409962b4b82e6abf8de02a53e015c0f4bf0282045aac32e046b77",
+      "cached_mtime": "2026-12-23T21:07:49.972927+00:00"
+    },
+    "fred_ECBDFR.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 166496,
+      "sha256": "6d1781f90eb242de9ade85f367ba862d9868596d4eed5e2f81f8b5828f3e0ebe",
+      "cached_mtime": "2026-12-23T21:07:53.108927+00:00"
+    },
+    "fred_DEXUSEU.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 129637,
+      "sha256": "d2271cecb75416684437aa384631ae891f157911293f4d7468573fa5aea19e6a",
+      "cached_mtime": "2026-12-23T21:07:55.208927+00:00"
+    },
+    "fred_CP0000EZ19M086NEST.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 6175,
+      "sha256": "5de85ff652dcf860e8c83957576bed21d625cf84d04e80295255408719ff03a9",
+      "cached_mtime": "2026-12-23T21:07:56.304927+00:00"
+    },
+    "fred_USREC.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 26855,
+      "sha256": "30b9e2eab8edc85be57f44080107f65f21b48efc05cb74a81066f4efa8bf0b2c",
+      "cached_mtime": "2026-12-23T21:07:57.432927+00:00"
+    },
+    "fred_WEI.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WEI",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 15950,
+      "sha256": "9bc63a415eb03b42748aeb88a4e41017466e43666b6e29fbb86193c40e01c0f4",
+      "cached_mtime": "2026-12-23T21:07:59.504927+00:00"
+    },
+    "fred_T5YIE.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T5YIE",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 99116,
+      "sha256": "d5a171c35af7eddfff20fbe73fb019d2b6f727070077c09c08b9945de415b18a",
+      "cached_mtime": "2026-12-23T21:08:00.684927+00:00"
+    },
+    "fred_GASREGW.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GASREGW",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 32244,
+      "sha256": "427721dfcf5475d16a6a21aa3f902e27780ab95a206878097476a21d5d34a289",
+      "cached_mtime": "2026-12-23T21:08:01.792928+00:00"
+    },
+    "fred_NIKKEI225.csv": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 384568,
+      "sha256": "defde0fa13e3280f8a444a762c95beab3e3303cd3a3ccdc588e066f7e835d771",
+      "cached_mtime": "2026-12-23T21:08:03.896927+00:00"
+    },
+    "estat_une_rt_m.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=EA21&sex=T&age=TOTAL&s_adj=SA&unit=PC_ACT&sinceTimePeriod=1995-01",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 19948,
+      "sha256": "6f318ed5b868293fef986029fd9e3d5309803db5947afce5a047e96495f4e7c3",
+      "cached_mtime": "2026-12-23T21:08:04.308927+00:00"
+    },
+    "estat_sts_inpr_m.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?geo=EA21&indic_bt=PRD&nace_r2=B-D&s_adj=SCA&unit=I21&sinceTimePeriod=1990-01",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 24585,
+      "sha256": "30005183af4a9675db7cd1407edba43c68ff21f09694b279d20c36dd04b4d4d1",
+      "cached_mtime": "2026-12-23T21:08:04.732927+00:00"
+    },
+    "estat_namq_10_gdp.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?geo=EA21&na_item=B1GQ&unit=CLV_I15&s_adj=SCA&sinceTimePeriod=1995-Q1",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 8935,
+      "sha256": "ee71bfdc47a4b62fe3ee05f9edab569409e3201aa6ba791482819e3ddce4a981",
+      "cached_mtime": "2026-12-23T21:08:05.068927+00:00"
+    },
+    "estat_ei_bssi_m_r2.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bssi_m_r2?geo=EA21&indic=BS-ESI-I&s_adj=SA&sinceTimePeriod=1990-01",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 23234,
+      "sha256": "bea3abff76b0400570b6ca545d9b45bca4e5900c2cfcd737328a878ea2e2209d",
+      "cached_mtime": "2026-12-23T21:08:05.484927+00:00"
+    },
+    "estat_hicp_full.json": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?format=JSON&geo=EA&coicop18=TOTAL&unit=I15&sinceTimePeriod=1996-01",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 21497,
+      "sha256": "cfbc4431da4aa599f3ea78984929d1e51d8a5a57375a7370d9dde7431eea9560",
+      "cached_mtime": "2026-12-23T21:08:05.900927+00:00"
+    },
+    "ecb_10y.csv": {
+      "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2004-09-01",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 3198755,
+      "sha256": "d5f67911e9cb45df25eee3252e2cf6ceadff50f6bef83b30c08f0654ad41783f",
+      "cached_mtime": "2026-12-23T21:08:10.952927+00:00"
+    },
+    "ecb_dfr.csv": {
+      "url": "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata&startPeriod=1999-01-01",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 3035076,
+      "sha256": "5544a8584a49e5b88494493c354b14fd7e3aa9f417a18c09902dc9171b673bab",
+      "cached_mtime": "2026-12-23T21:08:14.744927+00:00"
+    },
+    "yf_%5EGSPC.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 1552686,
+      "sha256": "255934b24a27ea5bb919c327027c9b7a5bd97c32f01e340a099945146d95e4e1",
+      "cached_mtime": "2026-12-23T21:08:15.512927+00:00"
+    },
+    "yf_%5ESTOXX50E.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESTOXX50E?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 498049,
+      "sha256": "6f52a29eb13453a80e843a612e0873444f3322e741cede1ad1640db6d319ebdb",
+      "cached_mtime": "2026-12-23T21:08:15.760927+00:00"
+    },
+    "yf_BTC-USD.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 445685,
+      "sha256": "01b3474880115c581dd27ddd2d3ec43f83e9f159b3ad872b110a0df0a5596f84",
+      "cached_mtime": "2026-12-23T21:08:16.004927+00:00"
+    },
+    "yf_ETH-USD.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 370028,
+      "sha256": "f40fdb78bf43e90e364fcbd1a253abbb9f8299c0469f60caeada99478bae7368",
+      "cached_mtime": "2026-12-23T21:08:16.384928+00:00"
+    },
+    "yf_%5EVIX.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 977030,
+      "sha256": "de1925cebde092e6437b3beb4e4a5f35b807b8971d9181cd197f05c4fedf9507",
+      "cached_mtime": "2026-12-23T21:08:16.652927+00:00"
+    },
+    "yf_%5EN225.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 1314536,
+      "sha256": "808fdc8224951a4910d6dd172dfb8d1d910cca5c30bbf693e5453478654bdc44",
+      "cached_mtime": "2026-12-23T21:08:17.364927+00:00"
+    },
+    "yf_%5EHSI.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 914811,
+      "sha256": "fc600af47980041c19c15c442cf98d6ca81000bdde0022c290e8be0741409c5b",
+      "cached_mtime": "2026-12-23T21:08:18.100927+00:00"
+    },
+    "yf_000001.SS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/000001.SS?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 743501,
+      "sha256": "2e6d4da6b553752b1d4d0c55856a9427dce1e23ac486ebc11757e7061c320687",
+      "cached_mtime": "2026-12-23T21:08:18.356927+00:00"
+    },
+    "yf_%5EKS11.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 775509,
+      "sha256": "6fe98c486c380e9da7ff677d00a04b8854ca688fe30ae81a6d0412f3dbbd642c",
+      "cached_mtime": "2026-12-23T21:08:18.584927+00:00"
+    },
+    "yf_%5ETWII.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 693609,
+      "sha256": "210766df5cbfa35f3871cb4818896bb7c5aa82edeb5277f94e2e2432279789f3",
+      "cached_mtime": "2026-12-23T21:08:19.116927+00:00"
+    },
+    "yf_%5ESTI.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESTI?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 991497,
+      "sha256": "39f8ace70f7c6df596a69554b7bdf9980b10b23696c41c223edb25de2333a8f7",
+      "cached_mtime": "2026-12-23T21:08:19.628927+00:00"
+    },
+    "yf_%5EBSESN.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?period1=0&period2=1900000000&interval=1d",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 666160,
+      "sha256": "c70c841436c960fd920fa30e8f9e24b783413bf025500973001f57217d555945",
+      "cached_mtime": "2026-12-23T21:08:19.908927+00:00"
+    },
+    "yfintra_%5EN225.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 113789,
+      "sha256": "99316f9e893d58ee79ffdbbff5008146c47841e9e49b99fca0ff06573680c233",
+      "cached_mtime": "2026-12-23T21:08:20.104927+00:00"
+    },
+    "yfintra_%5EHSI.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 122447,
+      "sha256": "ac408276f0cca56e44571a0074fe62be159e117a641ee1052dbc6fb499ab0187",
+      "cached_mtime": "2026-12-23T21:08:20.300927+00:00"
+    },
+    "yfintra_000001.SS.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/000001.SS?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 110827,
+      "sha256": "a7795207d5a8472f6ae5896640a78637a3b660a1f85d22c702558af861b958df",
+      "cached_mtime": "2026-12-23T21:08:20.460927+00:00"
+    },
+    "yfintra_%5EKS11.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 128400,
+      "sha256": "5e4047260d09bc2f70aaf63376d6bb8dca8a337fe3102cfddb3b5c12e82db14d",
+      "cached_mtime": "2026-12-23T21:08:20.716927+00:00"
+    },
+    "yfintra_%5ETWII.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 84715,
+      "sha256": "ba39bcd3f771f7c183082f43c126129cbc42f412b56dd7649f2808ecca998e64",
+      "cached_mtime": "2026-12-23T21:08:20.924927+00:00"
+    },
+    "yfintra_%5ESTI.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESTI?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 163800,
+      "sha256": "407e114050b896d9139881ae9a54986a8db63714a82f86ec281147920a970359",
+      "cached_mtime": "2026-12-23T21:08:21.112927+00:00"
+    },
+    "yfintra_%5EBSESN.json": {
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EBSESN?range=1mo&interval=5m",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 105115,
+      "sha256": "cd573788581254c2f49659d9baaf5d23cb82236bc0613110a76f0270f2eef09b",
+      "cached_mtime": "2026-12-23T21:08:21.332927+00:00"
+    },
+    "cg_bitcoin_365.json": {
+      "url": "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 37758,
+      "sha256": "27fe6889b6e82d8cfc6f3d91e0118164eb239315800787a9519a2b67afae7d56",
+      "cached_mtime": "2026-12-23T21:08:21.444927+00:00"
+    },
+    "cg_ethereum_365.json": {
+      "url": "https://api.coingecko.com/api/v3/coins/ethereum/market_chart?vs_currency=usd&days=365&interval=daily",
+      "http": "200",
+      "ok": true,
+      "via": "direct",
+      "kept_previous_cache": false,
+      "bytes": 37979,
+      "sha256": "340dcb6edd5e156b4b194118948b916a4d3aaf4e9a976a4c461d0c4d01e4b96c",
+      "cached_mtime": "2026-12-23T21:08:21.532928+00:00"
+    },
+    "bea_t10101_qoq_saar.json": {
+      "ok": false,
+      "note": "BEA_API_KEY not set; kept previous cache",
+      "kept_previous_cache": true
+    }
+  },
+  "asia_close_archive": {
+    "%5EN225": {
+      "session": "2026-12-23",
+      "close": 60196.63,
+      "recorded": true
+    },
+    "%5EHSI": {
+      "session": "2026-12-23",
+      "close": 22593.49,
+      "recorded": true
+    },
+    "000001.SS": {
+      "session": "2026-12-23",
+      "close": 3578.627,
+      "recorded": true
+    },
+    "%5EKS11": {
+      "session": "2026-12-23",
+      "close": 5223.44,
+      "recorded": true
+    },
+    "%5ETWII": {
+      "session": "2026-12-23",
+      "close": 37271.13,
+      "recorded": true
+    },
+    "%5ESTI": {
+      "session": "2026-12-23",
+      "close": 4806.12,
+      "recorded": true
+    },
+    "%5EBSESN": {
+      "session": "2026-12-23",
+      "close": 82815.05,
+      "recorded": true
+    }
+  }
+}

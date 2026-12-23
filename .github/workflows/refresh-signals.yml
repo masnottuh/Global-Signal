@@ -1,0 +1,75 @@
+name: Refresh signals
+
+on:
+  schedule:
+    # 22:00 UTC is 2:00 PM Pacific in winter (PST) and 3:00 PM Pacific in
+    # summer (PDT). GitHub cron is UTC-only, so this stays at or after 2:00 PM
+    # America/Los_Angeles year-round, after the US cash close is final.
+    # Runs every day, including weekends, because crypto trades daily.
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+# contents: write lets this job push the rebuilt page and cached source data.
+# pages: write lets it ask GitHub Pages to rebuild after a GITHUB_TOKEN push.
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-signals
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pipeline dependencies
+        run: python3 -m pip install -r signals/requirements.txt
+
+      - name: Refresh sources, recompute signals, rebuild the signals page and homepage
+        working-directory: signals
+        env:
+          BEA_API_KEY: ${{ secrets.BEA_API_KEY }}
+        run: python3 refresh_daily.py
+
+      - name: Keep the previous page if the rebuild is not publishable
+        working-directory: signals
+        run: python3 validate_publish.py
+
+      - name: Commit and push when the page or cache changed
+        id: commit
+        run: |
+          git add index.html signals/index.html signals/data signals/logs
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Signals page and cache are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the signals page and homepage signals from the daily data pipeline"
+          git pull --rebase origin main
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          sleep 2
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/builds"
