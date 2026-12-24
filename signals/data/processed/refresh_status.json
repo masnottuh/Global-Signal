@@ -1,7 +1,9 @@
 {
-  "refreshed_at": "2026-12-23T21:14:31.072374+00:00",
+  "refreshed_at": "2026-12-24T02:00:37.646054+00:00",
   "first_run": false,
   "changed": [
-    "global_market"
+    "global_market",
+    "financial_conditions",
+    "fear_greed"
   ]
 }
