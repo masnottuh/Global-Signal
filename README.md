@@ -60,7 +60,7 @@ The YouTube fallback is in the HTML, so the channel link works with JavaScript o
 | `/contact` | Direct email and inquiry form |
 | `/media-kit` | One-page media kit, printable to PDF |
 | `/links` | Link-in-bio page |
-| `/newsletter` | Redirect to the Substack subscribe page. Incoming query parameters are forwarded. `/newsletter/` is the same redirect. |
+| `/newsletter` | Free newsletter page on this site, with a subscribe path to Substack. Incoming query parameters are forwarded to the subscribe links. `/newsletter/` is the same page. |
 | `/methodology` | Official-data sourcing and research methodology |
 | `/privacy` | Privacy policy |
 | `/terms` | Terms of service |
