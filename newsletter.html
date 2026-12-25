@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0f0e">
     <title>Newsletter | Global Signal</title>
-    <meta name="description" content="Subscribe to the free Global Signal newsletter on Substack.">
+    <meta name="description" content="Subscribe to the free Global Signal newsletter. Weekly macro, markets, and business breakdowns backed by official data, delivered on Substack.">
     <meta name="author" content="Global Signal">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.globalsignal.org/newsletter">
@@ -13,26 +13,118 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Global Signal">
     <meta property="og:title" content="Newsletter | Global Signal">
-    <meta property="og:description" content="Subscribe to the free Global Signal newsletter on Substack.">
+    <meta property="og:description" content="Subscribe to the free Global Signal newsletter. Weekly breakdowns backed by official data.">
     <meta property="og:url" content="https://www.globalsignal.org/newsletter">
     <meta property="og:image" content="https://www.globalsignal.org/assets/og-image.png">
     <meta property="og:image:alt" content="Global Signal">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Newsletter | Global Signal">
-    <meta name="twitter:description" content="Subscribe to the free Global Signal newsletter on Substack.">
+    <meta name="twitter:description" content="Subscribe to the free Global Signal newsletter. Weekly breakdowns backed by official data.">
     <meta name="twitter:image" content="https://www.globalsignal.org/assets/og-image.png">
 
     <link rel="icon" type="image/png" href="/assets/images/watermark-1.png">
     <link rel="apple-touch-icon" href="/assets/images/social-watermark.png">
-
-    <!-- GitHub Pages cannot send an external 301. Keep this file identical to newsletter/index.html. Incoming query parameters are forwarded by JavaScript. -->
-    <noscript>
-        <meta http-equiv="refresh" content="0; url=https://globalsignalorg.substack.com/subscribe">
-    </noscript>
-    <script src="/js/newsletter-redirect.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/pages.css">
 </head>
 <body>
-    <p><a id="newsletterFallback" href="https://globalsignalorg.substack.com/subscribe">Continue to the Global Signal newsletter</a></p>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="site-brand" href="/" aria-label="Global Signal home">
+                <img src="/assets/images/4x Primary Logo4.png" alt="Global Signal" width="2321" height="230">
+            </a>
+            <nav class="site-nav" aria-label="Primary">
+                <a href="/#featured">Videos</a>
+                <a href="/signals/">Signals</a>
+                <a href="/newsletter" aria-current="page">Newsletter</a>
+                <a href="/sponsors">Sponsors</a>
+                <a href="/links">Links</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-main">
+        <div class="container">
+            <header class="page-hero">
+                <p class="page-kicker">Free newsletter</p>
+                <h1>The weekly breakdown, in your inbox</h1>
+                <p>All Signal, No Noise. Global Signal walks through what just moved markets, and why, using official releases and primary filings. The newsletter is free.</p>
+            </header>
+
+            <section class="section-block newsletter-subscribe" aria-labelledby="subscribe-heading">
+                <div class="newsletter-panel">
+                    <h2 id="subscribe-heading">Subscribe free</h2>
+                    <p>Enter your email to continue to the Substack signup. Global Signal does not store subscriber lists on this website.</p>
+                    <form class="newsletter-form" action="https://globalsignalorg.substack.com/subscribe" method="get">
+                        <label for="newsletterEmail">Email</label>
+                        <div class="newsletter-form-row">
+                            <input id="newsletterEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+                            <button class="btn btn-primary" type="submit">Subscribe free</button>
+                        </div>
+                    </form>
+                    <p class="form-help">Prefer to skip the form? <a id="newsletterSubscribeLink" href="https://globalsignalorg.substack.com/subscribe">Open the Substack subscribe page</a>.</p>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <h2>What you get</h2>
+                <div class="card-grid">
+                    <article class="info-panel">
+                        <h3>Official data first</h3>
+                        <p>Issues start from BEA, BLS, Federal Reserve, Treasury, Census, and company filings, then explain what those sources actually say.</p>
+                    </article>
+                    <article class="info-panel">
+                        <h3>Plain-English markets</h3>
+                        <p>Each issue covers the move, the data behind it, and the part of the story a careful reader can check.</p>
+                    </article>
+                    <article class="info-panel">
+                        <h3>Free on Substack</h3>
+                        <p>Delivery, confirmation, and unsubscribe are handled by Substack at <a href="https://globalsignalorg.substack.com">globalsignalorg.substack.com</a>.</p>
+                    </article>
+                    <article class="info-panel">
+                        <h3>Read before you subscribe</h3>
+                        <p>Browse recent issues in the <a href="https://globalsignalorg.substack.com/archive">archive</a>, or watch the same stories on <a href="https://www.youtube.com/@GlobalSignalOrg">YouTube</a>.</p>
+                    </article>
+                </div>
+                <div class="cta-row">
+                    <a class="btn btn-primary" id="newsletterSubscribeCta" href="https://globalsignalorg.substack.com/subscribe">Subscribe on Substack</a>
+                    <a class="btn btn-secondary" href="https://globalsignalorg.substack.com/archive">Read recent issues</a>
+                    <a class="btn btn-secondary" href="/methodology">How we source data</a>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="note-box">
+                    <p>General commentary on public data. Not a recommendation to buy or sell any security. Global Signal is not a registered investment adviser.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">&copy; <span id="currentYear">2026</span> Global Signal</p>
+                <nav class="site-footer-nav" aria-label="Footer">
+                    <a href="/about">About</a>
+                    <a href="/sponsors">Sponsors</a>
+                    <a href="/media-kit">Media Kit</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/methodology">Methodology</a>
+                    <a href="/privacy">Privacy</a>
+                    <a href="/terms">Terms</a>
+                </nav>
+                <p class="disclaimer">General commentary on public data. Not a recommendation to buy or sell any security.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="/js/site.js"></script>
+    <script src="/js/newsletter.js"></script>
 </body>
 </html>

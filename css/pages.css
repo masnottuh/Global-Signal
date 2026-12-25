@@ -287,6 +287,71 @@
     color: var(--color-text-secondary);
 }
 
+.newsletter-panel {
+    background: var(--color-dark-emerald);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-card);
+}
+
+.newsletter-panel h2 {
+    margin-bottom: var(--space-sm);
+}
+
+.newsletter-panel > p {
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--space-lg);
+}
+
+.newsletter-form label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-champagne);
+    margin-bottom: 0.4rem;
+}
+
+.newsletter-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.newsletter-form input {
+    flex: 1 1 16rem;
+    min-width: 0;
+    background: var(--color-void);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.8rem 0.9rem;
+    color: var(--color-champagne);
+    font: inherit;
+}
+
+.newsletter-form input:focus {
+    outline: 2px solid var(--color-neon-green);
+    outline-offset: 2px;
+    border-color: var(--color-neon-dim);
+}
+
+.newsletter-form .btn {
+    flex: 0 0 auto;
+}
+
+.newsletter-panel .form-help a {
+    color: var(--color-champagne);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.newsletter-panel .form-help a:hover {
+    color: var(--color-neon-green);
+}
+
 .site-footer-nav {
     display: flex;
     flex-wrap: wrap;
@@ -395,6 +460,14 @@
     .inquiry-form .form-row {
         grid-template-columns: 1fr;
     }
+
+    .newsletter-form .btn {
+        width: 100%;
+    }
+
+    .newsletter-panel {
+        padding: var(--space-xl);
+    }
 }
 
 @media (max-width: 720px) {
@@ -481,7 +554,8 @@
     .format-card,
     .info-panel,
     .contact-card,
-    .note-box {
+    .note-box,
+    .newsletter-panel {
         padding: 0.55rem 0.65rem;
         break-inside: avoid;
     }
@@ -531,7 +605,8 @@
     .format-card,
     .info-panel,
     .note-box,
-    .contact-card {
+    .contact-card,
+    .newsletter-panel {
         color: #111;
         background: #fff;
         border-color: #ccc;
