@@ -1,10 +1,10 @@
 {
   "global_market": {
-    "value": 24.3,
+    "value": 24.8,
     "regime": "Stressed",
     "as_of": "2026-12-24",
     "prev_value": 11.4,
-    "change_1m": 12.9,
+    "change_1m": 13.4,
     "n_components": 6,
     "history": [
       [
@@ -5225,7 +5225,7 @@
       ],
       [
         "2026-12-24",
-        24.28
+        24.85
       ]
     ],
     "components": [
@@ -5242,7 +5242,7 @@
       {
         "id": "btc_trend",
         "label": "Bitcoin vs its 200-day average",
-        "z": -1.28
+        "z": -1.17
       },
       {
         "id": "vix",
@@ -5263,7 +5263,7 @@
     "component_last_dates": {
       "spx": "2026-12-23",
       "stoxx": "2026-12-24",
-      "btc": "2026-12-23",
+      "btc": "2026-12-24",
       "vix": "2026-12-23",
       "hy_us": "2026-12-23",
       "hy_eu": "2026-12-23"
@@ -6330,17 +6330,13 @@
     }
   },
   "crypto": {
-    "value": 19.1,
+    "value": 19.7,
     "regime": "Deep drawdown",
-    "as_of": "2026-12-23",
-    "prev_value": 33.0,
-    "change_1m": -13.9,
+    "as_of": "2026-12-24",
+    "prev_value": 31.6,
+    "change_1m": -11.9,
     "n_components": 6,
     "history": [
-      [
-        "2021-12-23",
-        48.95
-      ],
       [
         "2021-12-24",
         48.47
@@ -13644,42 +13640,46 @@
       [
         "2026-12-23",
         19.12
+      ],
+      [
+        "2026-12-24",
+        19.66
       ]
     ],
     "components": [
       {
         "id": "btc_trend",
         "label": "Bitcoin vs its 200-day average",
-        "z": -1.17
+        "z": -1.09
       },
       {
         "id": "eth_trend",
         "label": "Ether vs its 200-day average",
-        "z": -0.75
+        "z": -0.71
       },
       {
         "id": "btc_mom90",
         "label": "Bitcoin 90-day return",
-        "z": -1.22
+        "z": -1.16
       },
       {
         "id": "btc_vol",
         "label": "Bitcoin 30-day realised volatility (inverted)",
-        "z": -1.02
+        "z": -1.08
       },
       {
         "id": "btc_drawdown",
         "label": "Bitcoin distance below its 1-year high",
-        "z": -1.08
+        "z": -0.98
       },
       {
         "id": "ethbtc_mom",
         "label": "Ether/Bitcoin 90-day change (breadth)",
-        "z": 0.0
+        "z": -0.09
       }
     ],
-    "btc_close": 46999.0,
-    "eth_close": 1524.0
+    "btc_close": 49187.0,
+    "eth_close": 1560.0
   },
   "inflation": {
     "value": 54.9,
@@ -30258,17 +30258,13 @@
     ]
   },
   "asia_market": {
-    "value": 12.2,
+    "value": 11.5,
     "regime": "Stressed",
-    "as_of": "2026-12-24",
-    "prev_value": 10.2,
-    "change_1m": 1.9,
+    "as_of": "2026-12-25",
+    "prev_value": 7.9,
+    "change_1m": 3.6,
     "n_components": 14,
     "history": [
-      [
-        "2021-12-24",
-        31.37
-      ],
       [
         "2021-12-27",
         31.65
@@ -35483,19 +35479,23 @@
       ],
       [
         "2026-12-24",
-        12.19
+        12.21
+      ],
+      [
+        "2026-12-25",
+        11.49
       ]
     ],
     "components": [
       {
         "id": "%5EN225_trend",
         "label": "Nikkei 225 (Japan) vs its 200-day average",
-        "z": -1.03
+        "z": -1.1
       },
       {
         "id": "%5EN225_mom3m",
         "label": "Nikkei 225 (Japan), 3-month % change",
-        "z": -1.19
+        "z": -1.32
       },
       {
         "id": "%5EHSI_trend",
@@ -35510,12 +35510,12 @@
       {
         "id": "000001.SS_trend",
         "label": "Shanghai Composite (China) vs its 200-day average",
-        "z": -1.37
+        "z": -1.46
       },
       {
         "id": "000001.SS_mom3m",
         "label": "Shanghai Composite (China), 3-month % change",
-        "z": -1.26
+        "z": -1.48
       },
       {
         "id": "%5EKS11_trend",
@@ -35555,14 +35555,13 @@
       {
         "id": "%5EBSESN_mom3m",
         "label": "Sensex (India), 3-month % change",
-        "z": 1.44
+        "z": 1.45
       }
     ],
     "indices": {
       "Nikkei 225 (Japan)": {
-        "last_date": "2026-12-24",
+        "last_date": "2026-12-25",
         "recent_close_sources": {
-          "2026-12-14": "yahoo_daily",
           "2026-12-15": "yahoo_daily",
           "2026-12-16": "yahoo_daily",
           "2026-12-17": "yahoo_daily",
@@ -35570,9 +35569,10 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "official_close"
+          "2026-12-24": "yahoo_daily",
+          "2026-12-25": "official_close"
         },
-        "last_close": 60615.39
+        "last_close": 60245.04
       },
       "Hang Seng (Hong Kong)": {
         "last_date": "2026-12-24",
@@ -35585,14 +35585,13 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "intraday_last_print"
+          "2026-12-24": "yahoo_daily"
         },
         "last_close": 22697.41
       },
       "Shanghai Composite (China)": {
-        "last_date": "2026-12-24",
+        "last_date": "2026-12-25",
         "recent_close_sources": {
-          "2026-12-14": "yahoo_daily",
           "2026-12-15": "yahoo_daily",
           "2026-12-16": "yahoo_daily",
           "2026-12-17": "yahoo_daily",
@@ -35600,9 +35599,10 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "official_close"
+          "2026-12-24": "yahoo_daily",
+          "2026-12-25": "official_close"
         },
-        "last_close": 3583.72
+        "last_close": 3557.74
       },
       "KOSPI (South Korea)": {
         "last_date": "2026-12-24",
@@ -35615,7 +35615,7 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "official_close"
+          "2026-12-24": "yahoo_daily"
         },
         "last_close": 5246.43
       },
@@ -35630,7 +35630,7 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "official_close"
+          "2026-12-24": "yahoo_daily"
         },
         "last_close": 38040.02
       },
@@ -35645,7 +35645,7 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "intraday_last_print"
+          "2026-12-24": "yahoo_daily"
         },
         "last_close": 4825.7
       },
@@ -35660,12 +35660,12 @@
           "2026-12-21": "yahoo_daily",
           "2026-12-22": "yahoo_daily",
           "2026-12-23": "yahoo_daily",
-          "2026-12-24": "official_close"
+          "2026-12-24": "yahoo_daily"
         },
-        "last_close": 82141.19
+        "last_close": 82179.2
       }
     },
-    "last_complete_asian_session_cutoff": "2026-12-24"
+    "last_complete_asian_session_cutoff": "2026-12-25"
   },
   "fear_greed": {
     "value": 15.9,

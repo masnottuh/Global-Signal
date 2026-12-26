@@ -1,5 +1,9 @@
 {
-  "refreshed_at": "2026-12-25T01:57:38.818762+00:00",
+  "refreshed_at": "2026-12-26T01:53:24.567944+00:00",
   "first_run": false,
-  "changed": []
+  "changed": [
+    "global_market",
+    "crypto",
+    "asia_market"
+  ]
 }
