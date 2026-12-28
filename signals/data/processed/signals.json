@@ -5263,7 +5263,7 @@
     "component_last_dates": {
       "spx": "2026-12-23",
       "stoxx": "2026-12-24",
-      "btc": "2026-12-25",
+      "btc": "2026-12-26",
       "vix": "2026-12-23",
       "hy_us": "2026-12-23",
       "hy_eu": "2026-12-23"
@@ -6330,17 +6330,13 @@
     }
   },
   "crypto": {
-    "value": 20.2,
+    "value": 20.1,
     "regime": "Deep drawdown",
-    "as_of": "2026-12-25",
-    "prev_value": 32.1,
-    "change_1m": -11.9,
+    "as_of": "2026-12-26",
+    "prev_value": 32.4,
+    "change_1m": -12.3,
     "n_components": 6,
     "history": [
-      [
-        "2021-12-25",
-        47.81
-      ],
       [
         "2021-12-26",
         49.25
@@ -13644,42 +13640,46 @@
       [
         "2026-12-25",
         20.22
+      ],
+      [
+        "2026-12-26",
+        20.06
       ]
     ],
     "components": [
       {
         "id": "btc_trend",
         "label": "Bitcoin vs its 200-day average",
-        "z": -1.06
+        "z": -1.08
       },
       {
         "id": "eth_trend",
         "label": "Ether vs its 200-day average",
-        "z": -0.68
+        "z": -0.69
       },
       {
         "id": "btc_mom90",
         "label": "Bitcoin 90-day return",
-        "z": -1.15
+        "z": -1.17
       },
       {
         "id": "btc_vol",
         "label": "Bitcoin 30-day realised volatility (inverted)",
-        "z": -1.09
+        "z": -1.08
       },
       {
         "id": "btc_drawdown",
         "label": "Bitcoin distance below its 1-year high",
-        "z": -0.95
+        "z": -0.98
       },
       {
         "id": "ethbtc_mom",
         "label": "Ether/Bitcoin 90-day change (breadth)",
-        "z": -0.07
+        "z": -0.04
       }
     ],
-    "btc_close": 49856.0,
-    "eth_close": 1588.0
+    "btc_close": 49298.0,
+    "eth_close": 1578.0
   },
   "inflation": {
     "value": 54.9,
