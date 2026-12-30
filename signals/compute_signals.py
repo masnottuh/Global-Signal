@@ -49,10 +49,13 @@ TODAY = pd.Timestamp(NOW.date())
 
 
 def last_complete_us_session(now) -> pd.Timestamp:
-    """Today's US session only once it has closed (16:15 ET, weekdays); otherwise the previous weekday."""
+    """Today's US session once the 16:00 ET cash close has passed (weekdays); otherwise the previous weekday.
+
+    Dec 29, 2026 fix: this used to wait until 16:15 ET (13:15 PT), so the 1:05-1:10 PM PT
+    after-close refresh always stopped at the previous session."""
     et = now.astimezone(ZoneInfo("America/New_York"))
     d = pd.Timestamp(et.date())
-    if d.day_of_week < 5 and (et.hour, et.minute) >= (16, 15):
+    if d.day_of_week < 5 and (et.hour, et.minute) >= (16, 0):
         return d
     return d - pd.offsets.BDay(1)
 
@@ -139,6 +142,35 @@ def yahoo(sym: str) -> pd.Series:
     s = s[~s.index.duplicated(keep="last")].dropna()
     cutoff = LAST_CRYPTO_DAY if sym in ("BTC-USD", "ETH-USD") else LAST_COMPLETE_SESSION
     return s[s.index <= cutoff]
+
+
+# Dec 29, 2026 fix: FRED publishes the S&P 500 and VIX closes with a lag (often the next day),
+# while Yahoo Finance carries the same closes right after the bell. Dates FRED has not posted yet
+# are filled from Yahoo, but only when Yahoo matches FRED on the latest dates both have, so a
+# mismatched Yahoo series (for example an unsettled VIX print) is never mixed in.
+SAME_DAY_FILL: dict[str, dict] = {}
+
+
+def fred_with_same_day_close(series: str, yf_sym: str) -> pd.Series:
+    base = fred(series)
+    try:
+        y = yahoo(yf_sym)
+    except Exception:
+        return base
+    y = y[y.index.day_of_week < 5]
+    last = base.index.max()
+    newer = y[(y.index > last) & (y.index <= LAST_COMPLETE_SESSION)]
+    info = {"fred_last": str(last.date()), "filled_dates": [], "yahoo_checked": True}
+    SAME_DAY_FILL[series] = info
+    if newer.empty:
+        return base
+    both = pd.concat([base.rename("f"), y.rename("y")], axis=1, sort=True).dropna().tail(3)
+    tol = 0.0005 * both["f"].abs() + 0.011
+    if len(both) < 3 or ((both["f"] - both["y"]).abs() > tol).any():
+        info["yahoo_checked"] = False
+        return base
+    info["filled_dates"] = [str(d.date()) for d in newer.index]
+    return pd.concat([base, newer]).sort_index()
 
 
 def bea_gdp_saar() -> pd.Series:
@@ -257,6 +289,18 @@ def pack(df: pd.DataFrame, bands, freq: str, history_years: float = 10) -> dict:
     }
 
 
+def daily_as_of(res: dict, inputs: dict[str, pd.Series]) -> dict:
+    """Monthly signals are recomputed on every daily refresh from the latest release of each input
+    (methodology unchanged). Dec 29, 2026 (Sam: "all signals should be updated daily"): the as-of
+    date is the date of that daily computation; the latest month the composite covers and the
+    latest data date of each input are recorded alongside it."""
+    res["data_month"] = res["as_of"]
+    res["as_of"] = str(TODAY.date())
+    res["computed_on"] = str(TODAY.date())
+    res["input_data_dates"] = {k: v.dropna().index.max().strftime("%Y-%m") for k, v in inputs.items()}
+    return res
+
+
 # ---------------------------------------------------------------- signals
 def us_economy() -> tuple[dict, pd.DataFrame]:
     gdp = assign_quarter(bea_gdp_saar())
@@ -274,6 +318,10 @@ def us_economy() -> tuple[dict, pd.DataFrame]:
     out = composite(z, 4)
     out = out[out.index <= monthly(fred("UNRATE")).dropna().index.max()]
     res = pack(out, ECON_BANDS, "M")
+    gdp_q = bea_gdp_saar()
+    daily_as_of(res, {"gdp": gdp_q, "unemployment": fred("UNRATE"), "payrolls": fred("PAYEMS"),
+                     "cpi": fred("CPIAUCSL"), "fedfunds": fred("FEDFUNDS"), "ip": fred("INDPRO")})
+    res["input_data_dates"]["gdp"] += f" ({gdp_q.index.max().to_period('Q')})"
     res["components"] = component_table(out, {
         "gdp": "Real GDP growth (quarterly, annualised)",
         "unemployment": "Unemployment rate, 3-month change (inverted)",
@@ -308,6 +356,7 @@ def euro_economy() -> tuple[dict, pd.DataFrame]:
     out = out[out["score"].notna()]
     # Do not report a month in which only sentiment/prices exist: require the latest month to have >= 4 comps
     res = pack(out, ECON_BANDS, "M")
+    daily_as_of(res, {"gdp": gdp_q, "unemployment": une, "ip": ip, "esi": esi, "hicp": hicp, "dfr": dfr})
     res["components"] = component_table(out, {
         "gdp": "Euro area real GDP growth (quarterly, annualised)",
         "unemployment": "Euro area unemployment rate, 3-month change (inverted)",
@@ -332,10 +381,10 @@ def component_table(out: pd.DataFrame, names: dict[str, str]) -> list[dict]:
 
 
 def global_market() -> tuple[dict, pd.DataFrame]:
-    spx = bdays(fred("SP500"))
+    spx = bdays(fred_with_same_day_close("SP500", "%5EGSPC"))
     stoxx = bdays(yahoo("%5ESTOXX50E"))
     btc = yahoo("BTC-USD")
-    vix = bdays(fred("VIXCLS"))
+    vix = bdays(fred_with_same_day_close("VIXCLS", "%5EVIX"))
     hy_us = bdays(fred("BAMLH0A0HYM2"))
     hy_eu = bdays(fred("BAMLHE00EHYIOAS"))
     btc_b = btc[btc.index.day_of_week < 5]
@@ -369,10 +418,11 @@ def global_market() -> tuple[dict, pd.DataFrame]:
         "hy_eu": "Euro high-yield credit spread (inverted)",
     })
     res["component_last_dates"] = {
-        "spx": str(fred("SP500").index.max().date()), "stoxx": str(yahoo("%5ESTOXX50E").index.max().date()),
-        "btc": str(btc.index.max().date()), "vix": str(fred("VIXCLS").index.max().date()),
+        "spx": str(spx.index.max().date()), "stoxx": str(yahoo("%5ESTOXX50E").index.max().date()),
+        "btc": str(btc.index.max().date()), "vix": str(vix.index.max().date()),
         "hy_us": str(fred("BAMLH0A0HYM2").index.max().date()), "hy_eu": str(fred("BAMLHE00EHYIOAS").index.max().date()),
     }
+    res["same_day_fill"] = {k: v for k, v in SAME_DAY_FILL.items()}
     return res, out
 
 
@@ -421,6 +471,8 @@ def inflation() -> tuple[dict, pd.DataFrame]:
     out = out[out["score"].notna()]
     bands = five_band(["Cool", "Soft", "Moderate", "Firm", "Hot"])
     res = pack(out, bands, "M")
+    daily_as_of(res, {"cpi": fred("CPIAUCSL"), "core_cpi": fred("CPILFESL"), "core_pce": fred("PCEPILFE"),
+                      "breakeven": fred("T10YIE"), "hicp_ea": estat("estat_hicp_full.json")})
     res["components"] = component_table(out, {
         "cpi": "US CPI-U, 3-month % change",
         "core_cpi": "US core CPI, 3-month % change",
@@ -452,6 +504,8 @@ def labor() -> tuple[dict, pd.DataFrame]:
     out = out[out["score"].notna()]
     bands = five_band(["Weak", "Soft", "Balanced", "Firm", "Strong"])
     res = pack(out, bands, "M")
+    daily_as_of(res, {"unemployment": fred("UNRATE"), "payrolls": fred("PAYEMS"), "claims": icsa,
+                      "continued": ccsa, "u_change": fred("UNRATE")})
     res["components"] = component_table(out, {
         "unemployment": "Unemployment rate level (inverted)",
         "payrolls": "Nonfarm payrolls, 3-month change",
@@ -623,8 +677,8 @@ def asia_market() -> tuple[dict, pd.DataFrame]:
 # ---------------------------------------------------------------- Fear and Greed Signal
 def fear_greed() -> tuple[dict, pd.DataFrame]:
     """GlobalSignal's own risk-appetite composite (not CNN's Fear & Greed Index). Low = fear, high = greed."""
-    vix = bdays(fred("VIXCLS"))
-    spx = bdays(fred("SP500"))
+    vix = bdays(fred_with_same_day_close("VIXCLS", "%5EVIX"))
+    spx = bdays(fred_with_same_day_close("SP500", "%5EGSPC"))
     hy = bdays(fred("BAMLH0A0HYM2"))
     ig = bdays(fred("BAMLC0A0CM"))
     btc_c = caldays(yahoo("BTC-USD"))
