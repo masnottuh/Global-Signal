@@ -1,11 +1,10 @@
 {
-  "refreshed_at": "2026-12-29T04:03:29.928675+00:00",
+  "refreshed_at": "2026-12-30T00:53:16.494618+00:00",
   "first_run": false,
   "changed": [
     "global_market",
     "crypto",
     "financial_conditions",
-    "dollar",
     "asia_market",
     "fear_greed"
   ]
