@@ -1,5 +1,13 @@
 {
-  "refreshed_at": "2027-01-01T02:17:11.965164+00:00",
+  "refreshed_at": "2027-01-02T02:18:00.473700+00:00",
   "first_run": false,
-  "changed": []
+  "changed": [
+    "global_market",
+    "us_economy",
+    "euro_economy",
+    "crypto",
+    "inflation",
+    "labor",
+    "asia_market"
+  ]
 }
