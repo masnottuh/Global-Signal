@@ -74,11 +74,16 @@
                 console.warn('Global Signal: video "' + title + '" has a date that is not YYYY-MM-DD. It will sort last.', date);
             }
             var description = typeof item.description === 'string' ? item.description.trim() : '';
+            var newsletter = typeof item.newsletter === 'string' ? item.newsletter.trim() : '';
+            if (!/^https:\/\/globalsignalorg\.substack\.com(?:\/[^\s]*)?$/.test(newsletter)) {
+                newsletter = '';
+            }
             videos.push({
                 id: id,
                 title: title,
                 date: DATE_RE.test(date) ? date : '',
                 description: description,
+                newsletter: newsletter,
                 order: index
             });
         });
@@ -194,6 +199,20 @@
         watchLink.append(newTab);
         watch.append(watchLink);
         body.append(watch);
+
+        if (video.newsletter) {
+            var read = el('p', 'watch');
+            var readLink = document.createElement('a');
+            readLink.href = video.newsletter;
+            readLink.target = '_blank';
+            readLink.rel = 'noopener noreferrer';
+            readLink.textContent = 'Read the newsletter on Substack';
+            var readNewTab = el('span', 'visually-hidden');
+            readNewTab.textContent = ' (opens in a new tab)';
+            readLink.append(readNewTab);
+            read.append(readLink);
+            body.append(read);
+        }
 
         card.append(frame, body);
         featured.replaceChildren(card);

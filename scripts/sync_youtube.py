@@ -203,6 +203,9 @@ def with_description(record: dict, previous: dict | None) -> dict:
     description = previous.get("description")
     if isinstance(description, str) and description.strip():
         record["description"] = description.strip()
+    newsletter = previous.get("newsletter")
+    if isinstance(newsletter, str) and newsletter.startswith("https://globalsignalorg.substack.com"):
+        record["newsletter"] = newsletter.strip()
     return record
 
 
@@ -215,6 +218,9 @@ def public_record(item: dict) -> dict:
     description = item.get("description")
     if isinstance(description, str) and description.strip():
         record["description"] = description.strip()
+    newsletter = item.get("newsletter")
+    if isinstance(newsletter, str) and newsletter.startswith("https://globalsignalorg.substack.com"):
+        record["newsletter"] = newsletter.strip()
     return record
 
 
